@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "ecologica:block/yellow_stunted_shrub"
+  }
+}

@@ -77,6 +77,14 @@ public final class EcologicaWorldgen {
     /** Must match {@code features} in {@code data/ecologica/neoforge/biome_modifier/sprouted_lichen.json}. */
     public static final ResourceKey<PlacedFeature> SPROUTED_LICHEN_PLACED = placed("sprouted_lichen");
 
+    public static final int TUNDRA_MOSS_PER_CHUNK = 2;
+    public static final int STUNTED_SHRUB_PER_CHUNK = 1;
+
+    public static final ResourceKey<Feature> TUNDRA_MOSS = feature("tundra_moss");
+    public static final ResourceKey<PlacedFeature> TUNDRA_MOSS_PLACED = placed("tundra_moss");
+    public static final ResourceKey<Feature> STUNTED_SHRUB = feature("stunted_shrub");
+    public static final ResourceKey<PlacedFeature> STUNTED_SHRUB_PLACED = placed("stunted_shrub");
+
     public static void bootstrapFeatures(BootstrapContext<Feature> context) {
         RuleTest wetlandSediment = new TagMatchTest(EcologicaTags.Blocks.BOG_IRON_REPLACEABLES);
         context.register(
@@ -99,6 +107,8 @@ public final class EcologicaWorldgen {
         context.register(TUNDRA_COLUMN, new TundraColumnFeature());
         context.register(GREENSTONE_BELT, new GreenstoneBeltFeature());
         context.register(SPROUTED_LICHEN, new SproutedLichenFeature());
+        context.register(TUNDRA_MOSS, new TundraCoverFeature(false));
+        context.register(STUNTED_SHRUB, new TundraCoverFeature(true));
     }
 
     public static void bootstrapPlaced(BootstrapContext<PlacedFeature> context) {
@@ -154,6 +164,24 @@ public final class EcologicaWorldgen {
                         features.getOrThrow(SPROUTED_LICHEN),
                         List.of(
                                 CountPlacement.of(SPROUTED_LICHEN_PER_CHUNK),
+                                InSquarePlacement.spread(),
+                                HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
+                                BiomeFilter.biome())));
+        context.register(
+                TUNDRA_MOSS_PLACED,
+                new PlacedFeature(
+                        features.getOrThrow(TUNDRA_MOSS),
+                        List.of(
+                                CountPlacement.of(TUNDRA_MOSS_PER_CHUNK),
+                                InSquarePlacement.spread(),
+                                HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
+                                BiomeFilter.biome())));
+        context.register(
+                STUNTED_SHRUB_PLACED,
+                new PlacedFeature(
+                        features.getOrThrow(STUNTED_SHRUB),
+                        List.of(
+                                CountPlacement.of(STUNTED_SHRUB_PER_CHUNK),
                                 InSquarePlacement.spread(),
                                 HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
                                 BiomeFilter.biome())));

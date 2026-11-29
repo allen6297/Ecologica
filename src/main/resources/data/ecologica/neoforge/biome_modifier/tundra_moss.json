@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#ecologica:has_sprouted_lichen",
+  "features": "ecologica:tundra_moss",
+  "step": "vegetal_decoration"
+}

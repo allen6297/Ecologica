@@ -18,6 +18,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 
 public class EcologicaModelProvider extends ModelProvider {
+    private static final ModelTemplate CROSS = new ModelTemplate(
+            Optional.of(Identifier.fromNamespaceAndPath("minecraft", "block/cross")),
+            Optional.empty(),
+            TextureSlot.CROSS);
     private static final ModelTemplate CARPET = new ModelTemplate(
             Optional.of(Identifier.fromNamespaceAndPath("minecraft", "block/carpet")),
             Optional.empty(),
@@ -36,6 +40,9 @@ public class EcologicaModelProvider extends ModelProvider {
         blockModels.createTrivialCube(EcologicaBlocks.SMOOTH_BASALT_IRON_ORE.get());
         carpet(blockModels, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
         carpet(blockModels, EcologicaBlocks.SHEARED_GLOW_LICHEN.get());
+        carpet(blockModels, EcologicaBlocks.TUNDRA_MOSS.get());
+        cross(blockModels, EcologicaBlocks.ORANGE_STUNTED_SHRUB.get());
+        cross(blockModels, EcologicaBlocks.YELLOW_STUNTED_SHRUB.get());
         itemModels.generateFlatItem(EcologicaItems.RAW_BOG_IRON.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(EcologicaItems.PHOSPHORUS.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(EcologicaItems.QIVIUT.get(), ModelTemplates.FLAT_ITEM);
@@ -46,6 +53,15 @@ public class EcologicaModelProvider extends ModelProvider {
         Identifier model = CARPET.create(
                 block,
                 new TextureMapping().put(TextureSlot.WOOL, TextureMapping.getBlockTexture(block)),
+                blockModels.modelOutput);
+        blockModels.blockStateOutput.accept(
+                BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(model)));
+    }
+
+    private static void cross(BlockModelGenerators blockModels, Block block) {
+        Identifier model = CROSS.create(
+                block,
+                new TextureMapping().put(TextureSlot.CROSS, TextureMapping.getBlockTexture(block)),
                 blockModels.modelOutput);
         blockModels.blockStateOutput.accept(
                 BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(model)));

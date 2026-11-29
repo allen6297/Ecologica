@@ -5,6 +5,8 @@ import com.allen6297.ecologica.block.DriedFenSoilBlock;
 import com.allen6297.ecologica.block.FenMossBlock;
 import com.allen6297.ecologica.block.PeatBlock;
 import com.allen6297.ecologica.block.SproutedGlowLichenBlock;
+import com.allen6297.ecologica.block.StuntedShrubBlock;
+import com.allen6297.ecologica.block.TundraMossBlock;
 
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -101,6 +103,37 @@ public final class EcologicaBlocks {
                     .sound(SoundType.VINE)
                     .lightLevel(state -> 7)
                     .noOcclusion());
+
+    /** Follows gravel, sand, and dirt. Intact stone is the lichen's job, not the moss's. */
+    public static final DeferredBlock<TundraMossBlock> TUNDRA_MOSS = BLOCKS.registerBlock(
+            "tundra_moss",
+            TundraMossBlock::new,
+            properties -> properties
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .strength(0.1F)
+                    .sound(SoundType.MOSS)
+                    .noOcclusion()
+                    .randomTicks());
+
+    public static final DeferredBlock<StuntedShrubBlock> ORANGE_STUNTED_SHRUB = BLOCKS.registerBlock(
+            "orange_stunted_shrub",
+            StuntedShrubBlock::new,
+            properties -> properties
+                    .mapColor(MapColor.TERRACOTTA_ORANGE)
+                    .strength(0.1F)
+                    .sound(SoundType.GRASS)
+                    .noOcclusion()
+                    .noCollision());
+
+    public static final DeferredBlock<StuntedShrubBlock> YELLOW_STUNTED_SHRUB = BLOCKS.registerBlock(
+            "yellow_stunted_shrub",
+            StuntedShrubBlock::new,
+            properties -> properties
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .strength(0.1F)
+                    .sound(SoundType.GRASS)
+                    .noOcclusion()
+                    .noCollision());
 
     private EcologicaBlocks() {}
 }

@@ -51,6 +51,9 @@ public final class EcologicaLootTableProvider {
                                     .apply(ApplyBonusCount.addOreBonusCount(this.enchantments.getOrThrow(Enchantments.FORTUNE))))));
             accept(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get(), createSingleItemTable(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
             accept(EcologicaBlocks.SHEARED_GLOW_LICHEN.get(), createSingleItemTable(EcologicaBlocks.SHEARED_GLOW_LICHEN.get()));
+            accept(EcologicaBlocks.TUNDRA_MOSS.get(), createSingleItemTable(EcologicaBlocks.TUNDRA_MOSS.get()));
+            accept(EcologicaBlocks.ORANGE_STUNTED_SHRUB.get(), createSingleItemTable(EcologicaBlocks.ORANGE_STUNTED_SHRUB.get()));
+            accept(EcologicaBlocks.YELLOW_STUNTED_SHRUB.get(), createSingleItemTable(EcologicaBlocks.YELLOW_STUNTED_SHRUB.get()));
         }
 
         @Override
