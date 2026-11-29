@@ -12,7 +12,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 
 /**
- * Moss follows broken rock. A shrub only appears once that rock is dirt and the moss has company.
+ * Moss follows broken rock. A shrub only appears once that rock is coarse dirt and the moss has company.
  */
 public class SuccessionTests {
     public static void mossRefusesIntactStone(@NonNull GameTestHelper helper) {
@@ -67,12 +67,12 @@ public class SuccessionTests {
 
     public static void dirtPatchCanBecomeAShrub(@NonNull GameTestHelper helper) {
         BlockPos moss = new BlockPos(3, 2, 3);
-        helper.setBlock(moss.below(), Blocks.DIRT);
-        helper.setBlock(moss.east().below(), Blocks.DIRT);
+        helper.setBlock(moss.below(), Blocks.COARSE_DIRT);
+        helper.setBlock(moss.east().below(), Blocks.COARSE_DIRT);
         helper.setBlock(moss, EcologicaBlocks.TUNDRA_MOSS.get());
         helper.setBlock(moss.east(), EcologicaBlocks.TUNDRA_MOSS.get());
         if (!TundraMossBlock.readyForShrub(helper.getLevel(), helper.absolutePos(moss))) {
-            helper.fail("two moss on dirt should be ready to give way to a shrub");
+            helper.fail("two moss on coarse dirt should be ready to give way to a shrub");
         }
         helper.succeed();
     }
@@ -91,7 +91,7 @@ public class SuccessionTests {
 
     public static void loneMossOnDirtStaysMoss(@NonNull GameTestHelper helper) {
         BlockPos moss = new BlockPos(3, 2, 3);
-        helper.setBlock(moss.below(), Blocks.DIRT);
+        helper.setBlock(moss.below(), Blocks.COARSE_DIRT);
         helper.setBlock(moss, EcologicaBlocks.TUNDRA_MOSS.get());
         if (TundraMossBlock.readyForShrub(helper.getLevel(), helper.absolutePos(moss))) {
             helper.fail("a single moss should not turn into a shrub");
@@ -101,15 +101,15 @@ public class SuccessionTests {
 
     public static void shrubReplaceFollowsTheTag(@NonNull GameTestHelper helper) {
         BlockPos moss = new BlockPos(3, 2, 3);
-        helper.setBlock(moss.below(), Blocks.DIRT);
-        helper.setBlock(moss.east().below(), Blocks.DIRT);
+        helper.setBlock(moss.below(), Blocks.COARSE_DIRT);
+        helper.setBlock(moss.east().below(), Blocks.COARSE_DIRT);
         helper.setBlock(moss, EcologicaBlocks.TUNDRA_MOSS.get());
         helper.setBlock(moss.east(), EcologicaBlocks.TUNDRA_MOSS.get());
         ServerLevel level = helper.getLevel();
         boolean became = TundraMossBlock.tryBecomeShrub(level, helper.absolutePos(moss), RandomSource.create(1));
         boolean invited = TundraMossBlock.isInvited(level, helper.absolutePos(moss));
         if (invited && !became) {
-            helper.fail("an invited dirt patch should grow a stunted shrub");
+            helper.fail("an invited coarse-dirt patch should grow a stunted shrub");
         }
         if (!invited && became) {
             helper.fail("a shrub should not replace moss outside the tundra tag");

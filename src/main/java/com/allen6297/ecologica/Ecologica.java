@@ -9,6 +9,7 @@ import com.allen6297.ecologica.block.SproutedGlowLichenBlock;
 import com.allen6297.ecologica.entity.PredatorSatiation;
 import com.allen6297.ecologica.registry.EcologicaBlocks;
 import com.allen6297.ecologica.registry.EcologicaCreativeTabs;
+import com.allen6297.ecologica.registry.EcologicaDatapacks;
 import com.allen6297.ecologica.registry.EcologicaEntities;
 import com.allen6297.ecologica.registry.EcologicaFeatures;
 import com.allen6297.ecologica.registry.EcologicaItems;
@@ -21,6 +22,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 
 @Mod(Ecologica.MOD_ID)
 public class Ecologica {
@@ -30,6 +32,7 @@ public class Ecologica {
     public Ecologica(@NonNull IEventBus modEventBus, @NonNull ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(GatherDataEvent.Client.class, EcologicaDataGenerators::gatherData);
+        modEventBus.addListener(NewDatapackRegistryEvent.class, EcologicaDatapacks::register);
         modEventBus.addListener(EcologicaGameTests::register);
 
         EcologicaBlocks.BLOCKS.register(modEventBus);

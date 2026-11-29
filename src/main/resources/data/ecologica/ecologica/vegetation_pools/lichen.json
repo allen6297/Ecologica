@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "data": "ecologica:tundra_moss",
+      "weight": 1
+    },
+    {
+      "data": "ecologica:yellow_stunted_shrub",
+      "weight": 1
+    },
+    {
+      "data": "ecologica:orange_stunted_shrub",
+      "weight": 1
+    },
+    {
+      "data": "minecraft:air",
+      "weight": 6
+    }
+  ]
+}

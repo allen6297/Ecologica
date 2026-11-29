@@ -3,11 +3,14 @@ package com.allen6297.ecologica.block;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.allen6297.ecologica.Ecologica;
 import com.allen6297.ecologica.registry.EcologicaBlocks;
+import com.allen6297.ecologica.registry.EcologicaDatapacks;
 import com.allen6297.ecologica.tag.EcologicaTags;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -22,7 +25,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.MultifaceSpreadeableBlock;
 import net.minecraft.world.level.block.MultifaceSpreader;
 import net.minecraft.world.level.block.state.BlockState;
@@ -128,9 +130,34 @@ public class SproutedGlowLichenBlock extends MultifaceSpreadeableBlock {
             return Blocks.SAND;
         }
         if (state.is(Blocks.SAND)) {
-            return Blocks.DIRT;
+            return Blocks.COARSE_DIRT;
         }
         return null;
+    }
+
+    /**
+     * Coarse dirt is the end of the chain. The lichen's job is done: pick from the datapack pool
+     * {@link EcologicaDatapacks#DEFAULT_FINISH}. No item drop.
+     * <p>Vegetation pools are reloadable registries, so they live on the server reloadables,
+     * not {@link LevelAccessor#registryAccess()} (same as cooking fuels).
+     */
+    public static void finish(@NonNull LevelAccessor level, @NonNull BlockPos pos, @NonNull RandomSource random) {
+        if (!(level instanceof ServerLevel server)) {
+            return;
+        }
+        BlockState replacement = server.getServer().reloadableRegistries().lookup()
+                .lookup(EcologicaDatapacks.VEGETATION_POOLS)
+                .flatMap(registry -> registry.get(EcologicaDatapacks.DEFAULT_FINISH))
+                .map(Holder.Reference::value)
+                .map(pool -> pool.pick(random))
+                .orElseGet(() -> {
+                    Ecologica.LOGGER.warn("Missing vegetation pool {}", EcologicaDatapacks.DEFAULT_FINISH.identifier());
+                    return Blocks.AIR.defaultBlockState();
+                });
+        if (!replacement.isAir() && !replacement.canSurvive(level, pos)) {
+            replacement = Blocks.AIR.defaultBlockState();
+        }
+        level.setBlock(pos, replacement, 3);
     }
 
     public static boolean openToSky(@NonNull LevelReader level, @NonNull BlockPos pos) {
@@ -152,7 +179,7 @@ public class SproutedGlowLichenBlock extends MultifaceSpreadeableBlock {
         return openToSky(level, pos);
     }
 
-    public static boolean tryWeather(@NonNull LevelAccessor level, @NonNull BlockPos pos) {
+    public static boolean tryWeather(@NonNull LevelAccessor level, @NonNull BlockPos pos, @NonNull RandomSource random) {
         BlockState state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof SproutedGlowLichenBlock lichen) || !lichen.active) {
             return false;
@@ -162,11 +189,19 @@ public class SproutedGlowLichenBlock extends MultifaceSpreadeableBlock {
                 continue;
             }
             BlockPos support = pos.relative(direction);
-            Block next = weathered(level.getBlockState(support));
+            BlockState under = level.getBlockState(support);
+            if (under.is(Blocks.COARSE_DIRT)) {
+                finish(level, pos, random);
+                return true;
+            }
+            Block next = weathered(under);
             if (next == null) {
                 continue;
             }
             level.setBlock(support, next.defaultBlockState(), 3);
+            if (next == Blocks.COARSE_DIRT) {
+                finish(level, pos, random);
+            }
             return true;
         }
         return false;
@@ -185,12 +220,12 @@ public class SproutedGlowLichenBlock extends MultifaceSpreadeableBlock {
         return lichen.spreader.spreadFromFaceTowardDirection(state, level, origin, fromFace, spreadDirection, false).isPresent();
     }
 
-    public static boolean trySpread(@NonNull LevelAccessor level, @NonNull BlockPos origin, @NonNull RandomSource random) {
+    public static void trySpread(@NonNull LevelAccessor level, @NonNull BlockPos origin, @NonNull RandomSource random) {
         BlockState state = level.getBlockState(origin);
         if (!(state.getBlock() instanceof SproutedGlowLichenBlock lichen) || !lichen.active) {
-            return false;
+            return;
         }
-        return lichen.spreader.spreadFromRandomFaceTowardRandomDirection(state, level, origin, random).isPresent();
+        lichen.spreader.spreadFromRandomFaceTowardRandomDirection(state, level, origin, random);
     }
 
     public static void shear(@NonNull LevelAccessor level, @NonNull BlockPos pos) {
@@ -285,7 +320,7 @@ public class SproutedGlowLichenBlock extends MultifaceSpreadeableBlock {
             return;
         }
         if (roll(random, WEATHER_ODDS)) {
-            tryWeather(level, pos);
+            tryWeather(level, pos, random);
         }
         if (roll(random, SPREAD_ODDS)) {
             trySpread(level, pos, random);
@@ -324,7 +359,7 @@ public class SproutedGlowLichenBlock extends MultifaceSpreadeableBlock {
         }
 
         @Override
-        public boolean canSpreadInto(BlockGetter level, BlockPos sourcePos, MultifaceSpreader.@NonNull SpreadPos spreadPos) {
+        public boolean canSpreadInto(@NonNull BlockGetter level, @NonNull BlockPos sourcePos, MultifaceSpreader.@NonNull SpreadPos spreadPos) {
             if (!this.lichen.active) {
                 return false;
             }

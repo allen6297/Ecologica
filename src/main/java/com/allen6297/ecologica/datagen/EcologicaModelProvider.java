@@ -10,8 +10,6 @@ import com.google.gson.JsonObject;
 import com.allen6297.ecologica.Ecologica;
 import com.allen6297.ecologica.registry.EcologicaBlocks;
 import com.allen6297.ecologica.registry.EcologicaItems;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -56,7 +54,7 @@ public class EcologicaModelProvider extends ModelProvider {
         blockModels.createTrivialCube(EcologicaBlocks.DRIED_FEN_SOIL.get());
         carpet(blockModels, EcologicaBlocks.FEN_MOSS.get());
         blockModels.createTrivialCube(EcologicaBlocks.SMOOTH_BASALT_IRON_ORE.get());
-        lichen(blockModels, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
+        sproutedLichen(blockModels);
         lichen(blockModels, EcologicaBlocks.SHEARED_GLOW_LICHEN.get());
         carpet(blockModels, EcologicaBlocks.TUNDRA_MOSS.get());
         cross(blockModels, EcologicaBlocks.ORANGE_STUNTED_SHRUB.get());
@@ -68,22 +66,63 @@ public class EcologicaModelProvider extends ModelProvider {
     }
 
     /**
-     * Klei Wright's ground lichen: a flat mat plus four lifted fans.
-     * Texture paths are rewritten into this mod's namespace. The geometry is unchanged.
+     * Klei Wright's ground lichen on the down face (weighted mat/fan variants), and a flat
+     * sheet on walls and ceilings so spread still reads. Texture paths are in this mod's namespace.
      */
     private static void sproutedLichen(BlockModelGenerators blockModels) {
         Block block = EcologicaBlocks.SPROUTED_GLOW_LICHEN.get();
-        Identifier model = Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "block/sprouted_glow_lichen");
-        blockModels.modelOutput.accept(model, EcologicaModelProvider::groundLichenModel);
-        blockModels.blockStateOutput.accept(
-                BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(model)));
+        Identifier ground = blockModel("sprouted_glow_lichen");
+        Identifier ground1 = blockModel("sprouted_glow_lichen_1");
+        Identifier ground2 = blockModel("sprouted_glow_lichen_2");
+        Identifier ground3 = blockModel("sprouted_glow_lichen_3");
+        Identifier ground4 = blockModel("sprouted_glow_lichen_4");
+        Identifier face = blockModel("sprouted_glow_lichen_face");
+
+        blockModels.modelOutput.accept(ground, () -> groundLichenModel(0));
+        blockModels.modelOutput.accept(ground1, () -> groundLichenModel(1));
+        blockModels.modelOutput.accept(ground2, () -> groundLichenModel(2));
+        blockModels.modelOutput.accept(ground3, () -> groundLichenModel(3));
+        blockModels.modelOutput.accept(ground4, EcologicaModelProvider::groundLichenMatOnly);
+        blockModels.modelOutput.accept(face, () -> lichenModel("ecologica:block/sprouted_glow_lichen"));
+
+        MultiVariant grounds = new MultiVariant(WeightedList.<Variant>builder()
+                .add(new Variant(ground), 2)
+                .add(new Variant(ground1), 2)
+                .add(new Variant(ground2), 2)
+                .add(new Variant(ground3), 1)
+                .add(new Variant(ground4), 1)
+                .build());
+        MultiVariant sheet = new MultiVariant(WeightedList.of(new Variant(face)));
+
+        ConditionBuilder bare = new ConditionBuilder();
+        for (Direction direction : Direction.values()) {
+            bare.term(MultifaceBlock.getFaceProperty(direction), false);
+        }
+        var noFaces = bare.build();
+
+        MultiPartGenerator parts = MultiPartGenerator.multiPart(block);
+        parts.with(new ConditionBuilder().term(MultifaceBlock.getFaceProperty(Direction.DOWN), true), grounds);
+        parts.with(noFaces, grounds);
+        for (Direction direction : Direction.values()) {
+            if (direction == Direction.DOWN) {
+                continue;
+            }
+            MultiVariant turned = sheet.with(faceRotation(direction));
+            parts.with(new ConditionBuilder().term(MultifaceBlock.getFaceProperty(direction), true), turned);
+        }
+        blockModels.blockStateOutput.accept(parts);
     }
 
-    private static JsonObject groundLichenModel() {
+    private static Identifier blockModel(String path) {
+        return Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "block/" + path);
+    }
+
+    private static JsonObject groundLichenModel(int variant) {
+        String suffix = variant == 0 ? "" : "_" + variant;
         JsonObject root = new JsonObject();
         JsonObject textures = new JsonObject();
-        textures.addProperty("fan", "ecologica:block/sprouted_glow_lichen_fan");
-        textures.addProperty("texture", "ecologica:block/sprouted_glow_lichen_mat");
+        textures.addProperty("fan", "ecologica:block/sprouted_glow_lichen_fan" + suffix);
+        textures.addProperty("texture", "ecologica:block/sprouted_glow_lichen_mat" + suffix);
         textures.addProperty("particle", "ecologica:block/sprouted_glow_lichen");
         root.add("textures", textures);
         JsonArray elements = new JsonArray();
@@ -91,6 +130,25 @@ public class EcologicaModelProvider extends ModelProvider {
         elements.add(fan(-8, 0, 0, 8, 0, 16, "z", 8, 0, 0, -22.5, 270, 90, false));
         elements.add(fan(0, 0, 8, 16, 0, 24, "x", 0, 0, 8, -22.5, 0, 0, true));
         elements.add(fan(0, 0, -8, 16, 0, 8, "x", 0, 0, 8, 22.5, 0, 0, false));
+        elements.add(mat());
+        root.add("elements", elements);
+        return root;
+    }
+
+    /** Sparse mat-only ground variant from the pack (no fans). */
+    private static JsonObject groundLichenMatOnly() {
+        JsonObject root = new JsonObject();
+        JsonObject textures = new JsonObject();
+        textures.addProperty("texture", "ecologica:block/sprouted_glow_lichen_mat_4");
+        textures.addProperty("particle", "ecologica:block/sprouted_glow_lichen");
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        elements.add(mat());
+        root.add("elements", elements);
+        return root;
+    }
+
+    private static JsonObject mat() {
         JsonObject mat = new JsonObject();
         mat.add("from", nums(0, 0.25, 0));
         mat.add("to", nums(16, 0.25, 16));
@@ -98,9 +156,7 @@ public class EcologicaModelProvider extends ModelProvider {
         faces.add("down", uvFace(0, 16, 16, 0, "#texture", 0));
         faces.add("up", uvFace(0, 0, 16, 16, "#texture", 0));
         mat.add("faces", faces);
-        elements.add(mat);
-        root.add("elements", elements);
-        return root;
+        return mat;
     }
 
     private static JsonObject fan(double x1, double y1, double z1, double x2, double y2, double z2,
@@ -189,8 +245,8 @@ public class EcologicaModelProvider extends ModelProvider {
         JsonObject root = new JsonObject();
         root.addProperty("ambientocclusion", false);
         JsonObject textures = new JsonObject();
-        textures.addProperty("particle", texture.toString());
-        textures.addProperty("lichen", texture.toString());
+        textures.addProperty("particle", texture);
+        textures.addProperty("lichen", texture);
         root.add("textures", textures);
         JsonObject element = new JsonObject();
         element.add("from", numbers(0, 0, 0.1));

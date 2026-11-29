@@ -20,8 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NonNull;
 
 /**
- * Moss that follows rock the lichen has already broken. It sits on gravel, sand, and dirt.
- * Intact stone is not its home. On dirt, a small patch can give way to a stunted shrub.
+ * Moss that follows rock the lichen has already broken. It sits on gravel, sand, and coarse dirt.
+ * Intact stone is not its home. On coarse dirt, a small patch can give way to a stunted shrub.
  */
 public class TundraMossBlock extends CarpetBlock {
     public static final int SPREAD_ODDS = 4;
@@ -69,10 +69,10 @@ public class TundraMossBlock extends CarpetBlock {
         return found;
     }
 
-    /** Dirt, and a second moss nearby. Gravel and sand are still too young for a shrub. */
+    /** Coarse dirt, and a second moss nearby. Gravel and sand are still too young for a shrub. */
     public static boolean readyForShrub(@NonNull LevelReader level, @NonNull BlockPos pos) {
         return level.getBlockState(pos).is(EcologicaBlocks.TUNDRA_MOSS.get())
-                && level.getBlockState(pos.below()).is(Blocks.DIRT)
+                && level.getBlockState(pos.below()).is(Blocks.COARSE_DIRT)
                 && mossNearby(level, pos) >= MIN_PATCH;
     }
 

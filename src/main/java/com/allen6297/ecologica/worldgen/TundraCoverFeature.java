@@ -17,7 +17,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import org.jspecify.annotations.NonNull;
 
 /**
- * Moss on broken rock, or a shrub only where that rock has already become dirt.
+ * Moss on broken rock, or a shrub only where that rock has already become coarse dirt.
  */
 public record TundraCoverFeature(boolean shrub) implements Feature {
     public static final MapCodec<TundraCoverFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -41,7 +41,7 @@ public record TundraCoverFeature(boolean shrub) implements Feature {
             return false;
         }
         if (this.shrub) {
-            if (!level.getBlockState(ground).is(Blocks.DIRT)) {
+            if (!level.getBlockState(ground).is(Blocks.COARSE_DIRT)) {
                 return false;
             }
             BlockState shrub = random.nextBoolean()

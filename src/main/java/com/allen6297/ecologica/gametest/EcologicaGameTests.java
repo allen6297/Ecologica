@@ -57,6 +57,7 @@ public final class EcologicaGameTests {
             registerFunction(output, "stone_weathers_to_gravel", TundraTests::stoneWeathersToGravel);
             registerFunction(output, "gravel_weathers_to_sand", TundraTests::gravelWeathersToSand);
             registerFunction(output, "sand_weathers_to_soil", TundraTests::sandWeathersToSoil);
+            registerFunction(output, "coarse_dirt_finishes_the_lichen", TundraTests::coarseDirtFinishesTheLichen);
             registerFunction(output, "mud_does_not_weather", TundraTests::mudDoesNotWeather);
             registerFunction(output, "shears_halt_weathering", TundraTests::shearsHaltWeathering);
             registerFunction(output, "shade_halts_weathering", TundraTests::shadeHaltsWeathering);
@@ -114,6 +115,7 @@ public final class EcologicaGameTests {
                 "stone_weathers_to_gravel",
                 "gravel_weathers_to_sand",
                 "sand_weathers_to_soil",
+                "coarse_dirt_finishes_the_lichen",
                 "mud_does_not_weather",
                 "shears_halt_weathering",
                 "shade_halts_weathering",

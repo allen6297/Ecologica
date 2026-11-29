@@ -65,7 +65,7 @@ public class TundraTests {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.STONE);
         helper.setBlock(lichen, SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
-        if (!SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen))) {
+        if (!SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen), RandomSource.create())) {
             helper.fail("stone under sprouted lichen should weather");
         }
         helper.assertBlockPresent(Blocks.GRAVEL, lichen.below());
@@ -76,7 +76,7 @@ public class TundraTests {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.GRAVEL);
         helper.setBlock(lichen, SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
-        SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen));
+        SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen), RandomSource.create());
         helper.assertBlockPresent(Blocks.SAND, lichen.below());
         helper.succeed();
     }
@@ -85,8 +85,24 @@ public class TundraTests {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.SAND);
         helper.setBlock(lichen, SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
-        SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen));
-        helper.assertBlockPresent(Blocks.DIRT, lichen.below());
+        SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen), RandomSource.create());
+        helper.assertBlockPresent(Blocks.COARSE_DIRT, lichen.below());
+        helper.succeed();
+    }
+
+    public static void coarseDirtFinishesTheLichen(@NonNull GameTestHelper helper) {
+        BlockPos lichen = new BlockPos(3, 2, 3);
+        helper.setBlock(lichen.below(), Blocks.COARSE_DIRT);
+        helper.setBlock(lichen, SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
+        SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen), RandomSource.create());
+        helper.assertBlockPresent(Blocks.COARSE_DIRT, lichen.below());
+        BlockState left = helper.getBlockState(lichen);
+        if (left.is(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get())) {
+            helper.fail("finished lichen should clear or leave vegetation, not stay sprouted");
+        }
+        if (!left.isAir() && !left.is(EcologicaBlocks.TUNDRA_MOSS.get())) {
+            helper.fail("finish pool should pick air or tundra moss");
+        }
         helper.succeed();
     }
 
@@ -94,7 +110,7 @@ public class TundraTests {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.MUD);
         helper.setBlock(lichen, SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
-        if (SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen))) {
+        if (SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen), RandomSource.create())) {
             helper.fail("mud is not the lichen's substrate");
         }
         helper.assertBlockPresent(Blocks.MUD, lichen.below());
@@ -107,7 +123,7 @@ public class TundraTests {
         helper.setBlock(lichen, SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
         SproutedGlowLichenBlock.shear(helper.getLevel(), helper.absolutePos(lichen));
         helper.assertBlockPresent(EcologicaBlocks.SHEARED_GLOW_LICHEN.get(), lichen);
-        if (SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen))) {
+        if (SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen), RandomSource.create())) {
             helper.fail("sheared lichen should leave the stone alone");
         }
         helper.assertBlockPresent(Blocks.STONE, lichen.below());

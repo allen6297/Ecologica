@@ -31,12 +31,15 @@ public final class EcologicaTags {
                 Registries.BLOCK,
                 Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "tundra_column_replaceables"));
 
-        /** Gravel, sand, and dirt: rock the lichen has already broken. Intact stone is not included. */
+        /** Gravel, sand, and coarse dirt: rock the lichen has already broken. Intact stone is not included. */
         public static final TagKey<Block> TUNDRA_MOSS_SUPPORTS = TagKey.create(
                 Registries.BLOCK,
                 Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "tundra_moss_supports"));
 
-        /** Blocks sprouted glow lichen can sit on, including mud, which it will not eat. */
+        /**
+         * Blocks sprouted glow lichen can sit on, including mud (not eaten) and coarse dirt
+         * (last weathering step). On coarse dirt the lichen finishes instead of weathering further.
+         */
         public static final TagKey<Block> LICHEN_SUPPORTS = TagKey.create(
                 Registries.BLOCK,
                 Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "lichen_supports"));

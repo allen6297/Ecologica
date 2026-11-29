@@ -23,8 +23,10 @@ Pixels were not edited. Texture paths in the sprouted-lichen model were rewritte
 | `textures/block/glow_lichen.png` | `textures/block/sprouted_glow_lichen.png` | Renamed. Particle texture for the sprouted lichen. |
 | `textures/block/glow_lichen.png` | `textures/block/sheared_glow_lichen.png` | Same source file, copied again. The sheared block keeps the existing carpet model, so the sparse face texture reads as the trimmed lichen. |
 | `textures/block/glow_lichen_ground.png` | `textures/block/sprouted_glow_lichen_fan.png` | Renamed. Fan texture for the ground-lichen model. |
+| `textures/block/glow_lichen_ground_1.png` … `_3.png` | `textures/block/sprouted_glow_lichen_fan_1.png` … `_3.png` | Renamed. Weighted ground-lichen fan variants. |
 | `textures/block/glow_lichen_ground_flat.png` | `textures/block/sprouted_glow_lichen_mat.png` | Renamed. Mat texture for the ground-lichen model. |
-| `models/block/glow_lichen_ground.json` | generated `models/block/sprouted_glow_lichen.json` | Geometry kept. Texture ids rewritten to the files above. |
+| `textures/block/glow_lichen_ground_flat_1.png` … `_4.png` | `textures/block/sprouted_glow_lichen_mat_1.png` … `_4.png` | Renamed. Weighted ground-lichen mat variants. |
+| `models/block/glow_lichen_ground.json` and `_1` … `_4` | generated `models/block/sprouted_glow_lichen.json` and `_1` … `_4` | Geometry kept. Texture ids rewritten to the files above. |
 
 ### Pack files not used
 
@@ -34,7 +36,7 @@ These do not match a block or item this mod draws itself. Vanilla blocks are lef
 - `textures/block/dwarfed_spruce_log_end.png`, `dwarfed_spruce_post_end.png`, `stripped_dwarfed_spruce_log_end.png`, `stripped_dwarfed_spruce_post_end.png` (there is no custom dwarf log)
 - `textures/block/packed_ice.png`, `white_ice.png`, `orange_wool.png`, `red_wool.png`
 - `textures/item/glow_ink_sac.png`
-- `textures/block/glow_lichen_ceiling.png` and the numbered lichen variants, and their models and blockstate
+- `textures/block/glow_lichen_ceiling.png` and the numbered ceiling models (walls and ceilings use a flat sheet instead)
 - `textures/entity/cow/muskox_brown.png`, `muskox_baby.png`, `muskox_cow_base_black.png`, `muskox_cow_base_brown.png`
 - `optifine/cem/cold_cow.jem`, `cold_cow_baby.jem`, `cold_cow_old_model.jem`
 

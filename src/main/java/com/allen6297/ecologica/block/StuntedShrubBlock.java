@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NonNull;
 
 /**
- * The short orange or yellow shrub that follows tundra soil. It only holds on dirt,
+ * The short orange or yellow shrub that follows tundra soil. It only holds on coarse dirt,
  * which is the last step of the lichen's weathering.
  */
 public class StuntedShrubBlock extends VegetationBlock {
@@ -25,7 +25,8 @@ public class StuntedShrubBlock extends VegetationBlock {
 
     @Override
     protected boolean mayPlaceOn(@NonNull BlockState state, net.minecraft.world.level.@NonNull BlockGetter level, @NonNull BlockPos pos) {
-        return state.is(Blocks.DIRT);
+        //This should be a tag not hardcoded!
+        return state.is(Blocks.COARSE_DIRT);
     }
 
     @Override
