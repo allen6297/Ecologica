@@ -34,7 +34,7 @@ The Gradle wrapper is included. The first run downloads Minecraft, NeoForge, and
 ./gradlew build
 ```
 
-Produces `build/libs/ecologica-0.8.2.jar`.
+Produces `build/libs/ecologica-0.9.0.jar`.
 
 ```bash
 ./gradlew runData
@@ -78,6 +78,6 @@ The unmodified MDK template is covered by the template license NeoForged ships w
 
 ## Art
 
-Some block textures and the sprouted-lichen model come from Klei Wright's [Tundra Game Drop Assets](https://www.planetminecraft.com/texture-pack/tundra-game-drop-assets/), linked from the video ["How can we make Minecraft feel alive? (It isn't structures)"](https://youtu.be/cBmt2FNP1Ug). The pack page states the license as CC BY-NC-SA 4.0, the same license as [Matcha Flavoured](https://modrinth.com/project/QI0EmgZ1), which Modrinth lists as CC-BY-NC-SA-4.0. The file-by-file list, including what was only renamed into this mod's namespace and what was left unused, is in [`CREDITS.md`](CREDITS.md).
+Some block textures and the lichen models come from Klei Wright's [Tundra Game Drop Assets](https://www.planetminecraft.com/texture-pack/tundra-game-drop-assets/), linked from the video ["How can we make Minecraft feel alive? (It isn't structures)"](https://youtu.be/cBmt2FNP1Ug). The pack page states the license as CC BY-NC-SA 4.0, the same license as [Matcha Flavoured](https://modrinth.com/project/QI0EmgZ1), which Modrinth lists as CC-BY-NC-SA-4.0. Sprouted and sheared lichen use that ground-lichen model, rotated onto each face. The file-by-file list, including what was only renamed into this mod's namespace and what was left unused, is in [`CREDITS.md`](CREDITS.md).
 
 Still placeholders, because the pack has no matching file: bog iron ore, fen moss, peat, dried fen soil, raw bog iron, phosphorus, qiviut, and the muskox (texture and model). The pack's muskox is an OptiFine cow model, so it does not fit this mod's quadruped.

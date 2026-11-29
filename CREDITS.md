@@ -21,10 +21,10 @@ Pixels were not edited. Texture paths in the sprouted-lichen model were rewritte
 | `textures/block/yellow_moss.png` | `textures/block/tundra_moss.png` | Renamed. Still used by the existing carpet model. |
 | `textures/block/smooth_basalt_iron_ore.png` | `textures/block/smooth_basalt_iron_ore.png` | Renamed into the mod namespace. Still used by the existing cube model. |
 | `textures/block/glow_lichen.png` | `textures/block/sprouted_glow_lichen.png` | Renamed. Particle texture for the sprouted lichen. |
-| `textures/block/glow_lichen.png` | `textures/block/sheared_glow_lichen.png` | Same source file, copied again. The sheared block keeps the existing carpet model, so the sparse face texture reads as the trimmed lichen. |
+| `textures/block/glow_lichen.png` | `textures/block/sheared_glow_lichen.png` | Same source file, copied again. Sheared lichen uses the ground-lichen shape with this sparser texture on every face. |
 | `textures/block/glow_lichen_ground.png` | `textures/block/sprouted_glow_lichen_fan.png` | Renamed. Fan texture for the ground-lichen model. |
 | `textures/block/glow_lichen_ground_flat.png` | `textures/block/sprouted_glow_lichen_mat.png` | Renamed. Mat texture for the ground-lichen model. |
-| `models/block/glow_lichen_ground.json` | generated `models/block/sprouted_glow_lichen.json` | Geometry kept. Texture ids rewritten to the files above. |
+| `models/block/glow_lichen_ground.json` | generated `models/block/sprouted_glow_lichen.json` and `models/block/sheared_glow_lichen.json` | Geometry kept. Texture ids rewritten into this mod. The blockstate turns that floor model onto each multiface side, because the pack's wall models point some faces at a texture named `missing`. |
 
 ### Pack files not used
 

@@ -4,9 +4,6 @@ import java.util.Optional;
 
 import org.jspecify.annotations.NonNull;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-
 import com.allen6297.ecologica.Ecologica;
 import com.allen6297.ecologica.registry.EcologicaBlocks;
 import com.allen6297.ecologica.registry.EcologicaItems;
@@ -19,7 +16,6 @@ import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.ConditionBuilder;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
-import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
@@ -56,8 +52,14 @@ public class EcologicaModelProvider extends ModelProvider {
         blockModels.createTrivialCube(EcologicaBlocks.DRIED_FEN_SOIL.get());
         carpet(blockModels, EcologicaBlocks.FEN_MOSS.get());
         blockModels.createTrivialCube(EcologicaBlocks.SMOOTH_BASALT_IRON_ORE.get());
-        lichen(blockModels, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
-        lichen(blockModels, EcologicaBlocks.SHEARED_GLOW_LICHEN.get());
+        groundLichen(blockModels, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get(),
+                "ecologica:block/sprouted_glow_lichen_fan",
+                "ecologica:block/sprouted_glow_lichen_mat",
+                "ecologica:block/sprouted_glow_lichen");
+        groundLichen(blockModels, EcologicaBlocks.SHEARED_GLOW_LICHEN.get(),
+                "ecologica:block/sheared_glow_lichen",
+                "ecologica:block/sheared_glow_lichen",
+                "ecologica:block/sheared_glow_lichen");
         carpet(blockModels, EcologicaBlocks.TUNDRA_MOSS.get());
         cross(blockModels, EcologicaBlocks.ORANGE_STUNTED_SHRUB.get());
         cross(blockModels, EcologicaBlocks.YELLOW_STUNTED_SHRUB.get());
@@ -68,23 +70,60 @@ public class EcologicaModelProvider extends ModelProvider {
     }
 
     /**
-     * Klei Wright's ground lichen: a flat mat plus four lifted fans.
-     * Texture paths are rewritten into this mod's namespace. The geometry is unchanged.
+     * Klei Wright's ground lichen, one copy per face. The model is authored on the floor,
+     * which is this block's down face. The other faces are that same model turned onto the wall or ceiling.
+     * Pack wall models reference a texture named "missing", so they are not used.
      */
-    private static void sproutedLichen(BlockModelGenerators blockModels) {
-        Block block = EcologicaBlocks.SPROUTED_GLOW_LICHEN.get();
-        Identifier model = Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "block/sprouted_glow_lichen");
-        blockModels.modelOutput.accept(model, EcologicaModelProvider::groundLichenModel);
-        blockModels.blockStateOutput.accept(
-                BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(model)));
+    private static void groundLichen(BlockModelGenerators blockModels, Block block, String fan, String mat, String particle) {
+        Identifier model = Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "block/" + builtInName(block));
+        blockModels.modelOutput.accept(model, () -> groundLichenModel(fan, mat, particle));
+        MultiVariant grounded = new MultiVariant(WeightedList.of(new Variant(model)));
+        ConditionBuilder bare = new ConditionBuilder();
+        for (Direction direction : Direction.values()) {
+            bare.term(MultifaceBlock.getFaceProperty(direction), false);
+        }
+        var noFaces = bare.build();
+        MultiPartGenerator parts = MultiPartGenerator.multiPart(block);
+        for (Direction direction : Direction.values()) {
+            MultiVariant turned = grounded.with(groundFaceRotation(direction));
+            parts.with(new ConditionBuilder().term(MultifaceBlock.getFaceProperty(direction), true), turned);
+            parts.with(noFaces, turned);
+        }
+        blockModels.blockStateOutput.accept(parts);
     }
 
-    private static JsonObject groundLichenModel() {
+    private static String builtInName(Block block) {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getPath();
+    }
+
+    /**
+     * The ground model sits on the down face. These turns move that face onto each side.
+     * Blockstate rotation applies x first, then y.
+     */
+    private static VariantMutator groundFaceRotation(Direction direction) {
+        VariantMutator uvLock = VariantMutator.UV_LOCK.withValue(true);
+        return switch (direction) {
+            case DOWN -> variant -> variant;
+            case UP -> VariantMutator.X_ROT.withValue(Quadrant.R180).then(uvLock);
+            case NORTH -> VariantMutator.X_ROT.withValue(Quadrant.R270).then(uvLock);
+            case EAST -> VariantMutator.X_ROT.withValue(Quadrant.R270)
+                    .then(VariantMutator.Y_ROT.withValue(Quadrant.R90))
+                    .then(uvLock);
+            case SOUTH -> VariantMutator.X_ROT.withValue(Quadrant.R270)
+                    .then(VariantMutator.Y_ROT.withValue(Quadrant.R180))
+                    .then(uvLock);
+            case WEST -> VariantMutator.X_ROT.withValue(Quadrant.R270)
+                    .then(VariantMutator.Y_ROT.withValue(Quadrant.R270))
+                    .then(uvLock);
+        };
+    }
+
+    private static JsonObject groundLichenModel(String fanTexture, String matTexture, String particle) {
         JsonObject root = new JsonObject();
         JsonObject textures = new JsonObject();
-        textures.addProperty("fan", "ecologica:block/sprouted_glow_lichen_fan");
-        textures.addProperty("texture", "ecologica:block/sprouted_glow_lichen_mat");
-        textures.addProperty("particle", "ecologica:block/sprouted_glow_lichen");
+        textures.addProperty("fan", fanTexture);
+        textures.addProperty("texture", matTexture);
+        textures.addProperty("particle", particle);
         root.add("textures", textures);
         JsonArray elements = new JsonArray();
         elements.add(fan(8, 0, 0, 24, 0, 16, "z", 8, 0, 0, 22.5, 90, 270, false));
@@ -152,77 +191,6 @@ public class EcologicaModelProvider extends ModelProvider {
                 blockModels.modelOutput);
         blockModels.blockStateOutput.accept(
                 BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(model)));
-    }
-
-    /** A north-facing sheet, rotated per face the same way vanilla glow lichen is. */
-    private static void lichen(BlockModelGenerators blockModels, Block block) {
-        Identifier model = ModelLocationUtils.getModelLocation(block);
-        String texture = TextureMapping.getBlockTexture(block).sprite().toString();
-        blockModels.modelOutput.accept(model, () -> lichenModel(texture));
-        MultiVariant sheet = new MultiVariant(WeightedList.of(new Variant(model)));
-        ConditionBuilder bare = new ConditionBuilder();
-        for (Direction direction : Direction.values()) {
-            bare.term(MultifaceBlock.getFaceProperty(direction), false);
-        }
-        var noFaces = bare.build();
-        MultiPartGenerator parts = MultiPartGenerator.multiPart(block);
-        for (Direction direction : Direction.values()) {
-            MultiVariant turned = sheet.with(faceRotation(direction));
-            parts.with(new ConditionBuilder().term(MultifaceBlock.getFaceProperty(direction), true), turned);
-            parts.with(noFaces, turned);
-        }
-        blockModels.blockStateOutput.accept(parts);
-    }
-
-    private static VariantMutator faceRotation(Direction direction) {
-        return switch (direction) {
-            case EAST -> VariantMutator.Y_ROT.withValue(Quadrant.R90).then(VariantMutator.UV_LOCK.withValue(true));
-            case SOUTH -> VariantMutator.Y_ROT.withValue(Quadrant.R180).then(VariantMutator.UV_LOCK.withValue(true));
-            case WEST -> VariantMutator.Y_ROT.withValue(Quadrant.R270).then(VariantMutator.UV_LOCK.withValue(true));
-            case UP -> VariantMutator.X_ROT.withValue(Quadrant.R270).then(VariantMutator.UV_LOCK.withValue(true));
-            case DOWN -> VariantMutator.X_ROT.withValue(Quadrant.R90).then(VariantMutator.UV_LOCK.withValue(true));
-            case NORTH -> variant -> variant;
-        };
-    }
-
-    private static JsonObject lichenModel(String texture) {
-        JsonObject root = new JsonObject();
-        root.addProperty("ambientocclusion", false);
-        JsonObject textures = new JsonObject();
-        textures.addProperty("particle", texture.toString());
-        textures.addProperty("lichen", texture.toString());
-        root.add("textures", textures);
-        JsonObject element = new JsonObject();
-        element.add("from", numbers(0, 0, 0.1));
-        element.add("to", numbers(16, 16, 0.1));
-        JsonObject faces = new JsonObject();
-        faces.add("north", face(16, 0, 0, 16));
-        faces.add("south", face(0, 0, 16, 16));
-        element.add("faces", faces);
-        JsonArray elements = new JsonArray();
-        elements.add(element);
-        root.add("elements", elements);
-        return root;
-    }
-
-    private static JsonArray numbers(double x, double y, double z) {
-        JsonArray array = new JsonArray();
-        array.add(x);
-        array.add(y);
-        array.add(z);
-        return array;
-    }
-
-    private static JsonObject face(int u1, int v1, int u2, int v2) {
-        JsonObject face = new JsonObject();
-        JsonArray uv = new JsonArray();
-        uv.add(u1);
-        uv.add(v1);
-        uv.add(u2);
-        uv.add(v2);
-        face.add("uv", uv);
-        face.addProperty("texture", "#lichen");
-        return face;
     }
 
     private static void cross(BlockModelGenerators blockModels, Block block) {

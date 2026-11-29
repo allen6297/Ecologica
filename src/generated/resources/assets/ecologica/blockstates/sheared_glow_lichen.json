@@ -2,9 +2,7 @@
   "multipart": [
     {
       "apply": {
-        "model": "ecologica:block/sheared_glow_lichen",
-        "uvlock": true,
-        "x": 90
+        "model": "ecologica:block/sheared_glow_lichen"
       },
       "when": {
         "down": "true"
@@ -12,9 +10,7 @@
     },
     {
       "apply": {
-        "model": "ecologica:block/sheared_glow_lichen",
-        "uvlock": true,
-        "x": 90
+        "model": "ecologica:block/sheared_glow_lichen"
       },
       "when": {
         "down": "false",
@@ -29,7 +25,7 @@
       "apply": {
         "model": "ecologica:block/sheared_glow_lichen",
         "uvlock": true,
-        "x": 270
+        "x": 180
       },
       "when": {
         "up": "true"
@@ -39,28 +35,7 @@
       "apply": {
         "model": "ecologica:block/sheared_glow_lichen",
         "uvlock": true,
-        "x": 270
-      },
-      "when": {
-        "down": "false",
-        "east": "false",
-        "north": "false",
-        "south": "false",
-        "up": "false",
-        "west": "false"
-      }
-    },
-    {
-      "apply": {
-        "model": "ecologica:block/sheared_glow_lichen"
-      },
-      "when": {
-        "north": "true"
-      }
-    },
-    {
-      "apply": {
-        "model": "ecologica:block/sheared_glow_lichen"
+        "x": 180
       },
       "when": {
         "down": "false",
@@ -75,6 +50,32 @@
       "apply": {
         "model": "ecologica:block/sheared_glow_lichen",
         "uvlock": true,
+        "x": 270
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "ecologica:block/sheared_glow_lichen",
+        "uvlock": true,
+        "x": 270
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "ecologica:block/sheared_glow_lichen",
+        "uvlock": true,
+        "x": 270,
         "y": 180
       },
       "when": {
@@ -85,6 +86,7 @@
       "apply": {
         "model": "ecologica:block/sheared_glow_lichen",
         "uvlock": true,
+        "x": 270,
         "y": 180
       },
       "when": {
@@ -100,6 +102,7 @@
       "apply": {
         "model": "ecologica:block/sheared_glow_lichen",
         "uvlock": true,
+        "x": 270,
         "y": 270
       },
       "when": {
@@ -110,6 +113,7 @@
       "apply": {
         "model": "ecologica:block/sheared_glow_lichen",
         "uvlock": true,
+        "x": 270,
         "y": 270
       },
       "when": {
@@ -125,6 +129,7 @@
       "apply": {
         "model": "ecologica:block/sheared_glow_lichen",
         "uvlock": true,
+        "x": 270,
         "y": 90
       },
       "when": {
@@ -135,6 +140,7 @@
       "apply": {
         "model": "ecologica:block/sheared_glow_lichen",
         "uvlock": true,
+        "x": 270,
         "y": 90
       },
       "when": {
