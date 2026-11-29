@@ -73,17 +73,6 @@ public final class EcologicaRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_glow_lichen", has(Items.GLOW_LICHEN))
                 .save(this.output, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "phosphorus_from_smelting_lichen")));
 
-        shapeless(RecipeCategory.BUILDING_BLOCKS, Items.SPRUCE_PLANKS, 4)
-                .requires(EcologicaBlocks.DWARF_SPRUCE_LOG.get())
-                .group("planks")
-                .unlockedBy("has_dwarf_spruce_log", has(EcologicaBlocks.DWARF_SPRUCE_LOG.get()))
-                .save(this.output, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "spruce_planks_from_dwarf_spruce_log")));
-        shapeless(RecipeCategory.BUILDING_BLOCKS, Items.SPRUCE_PLANKS, 4)
-                .requires(EcologicaBlocks.STRIPPED_DWARF_SPRUCE_LOG.get())
-                .group("planks")
-                .unlockedBy("has_stripped_dwarf_spruce_log", has(EcologicaBlocks.STRIPPED_DWARF_SPRUCE_LOG.get()))
-                .save(this.output, ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "spruce_planks_from_stripped_dwarf_spruce_log")));
-
         shapeless(RecipeCategory.MISC, Items.GLOW_INK_SAC)
                 .requires(EcologicaItems.PHOSPHORUS.get())
                 .unlockedBy("has_phosphorus", has(EcologicaItems.PHOSPHORUS.get()))

@@ -2,7 +2,6 @@ package com.allen6297.ecologica.registry;
 
 import com.allen6297.ecologica.Ecologica;
 import com.allen6297.ecologica.block.DriedFenSoilBlock;
-import com.allen6297.ecologica.block.DwarfSpruceLogBlock;
 import com.allen6297.ecologica.block.FenMossBlock;
 import com.allen6297.ecologica.block.PeatBlock;
 import com.allen6297.ecologica.block.SproutedGlowLichenBlock;
@@ -12,7 +11,6 @@ import com.allen6297.ecologica.block.TundraMossBlock;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -135,23 +133,6 @@ public final class EcologicaBlocks {
                     .sound(SoundType.GRASS)
                     .noOcclusion()
                     .noCollision());
-
-    /** Short spruce trunk. An axe strips it. Both forms become spruce planks. */
-    public static final DeferredBlock<DwarfSpruceLogBlock> DWARF_SPRUCE_LOG = BLOCKS.registerBlock(
-            "dwarf_spruce_log",
-            properties -> new DwarfSpruceLogBlock(properties, false),
-            properties -> properties
-                    .mapColor(MapColor.COLOR_BROWN)
-                    .strength(2.0F)
-                    .sound(SoundType.WOOD));
-
-    public static final DeferredBlock<DwarfSpruceLogBlock> STRIPPED_DWARF_SPRUCE_LOG = BLOCKS.registerBlock(
-            "stripped_dwarf_spruce_log",
-            properties -> new DwarfSpruceLogBlock(properties, true),
-            properties -> properties
-                    .mapColor(MapColor.WOOD)
-                    .strength(2.0F)
-                    .sound(SoundType.WOOD));
 
     private EcologicaBlocks() {}
 }

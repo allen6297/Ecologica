@@ -43,8 +43,6 @@ public class EcologicaModelProvider extends ModelProvider {
         carpet(blockModels, EcologicaBlocks.TUNDRA_MOSS.get());
         cross(blockModels, EcologicaBlocks.ORANGE_STUNTED_SHRUB.get());
         cross(blockModels, EcologicaBlocks.YELLOW_STUNTED_SHRUB.get());
-        blockModels.createTrivialCube(EcologicaBlocks.DWARF_SPRUCE_LOG.get());
-        blockModels.createTrivialCube(EcologicaBlocks.STRIPPED_DWARF_SPRUCE_LOG.get());
         itemModels.generateFlatItem(EcologicaItems.RAW_BOG_IRON.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(EcologicaItems.PHOSPHORUS.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(EcologicaItems.QIVIUT.get(), ModelTemplates.FLAT_ITEM);

@@ -21,15 +21,12 @@ public class EcologicaBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        tag(BlockTags.MINEABLE_WITH_AXE).add(
-                key(EcologicaBlocks.DWARF_SPRUCE_LOG.get()),
-                key(EcologicaBlocks.STRIPPED_DWARF_SPRUCE_LOG.get()));
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
                 key(EcologicaBlocks.BOG_IRON_ORE.get()),
                 key(EcologicaBlocks.PEAT.get()),
                 key(EcologicaBlocks.DRIED_FEN_SOIL.get()));
-        tag(Tags.Blocks.ORES_IRON).add(key(EcologicaBlocks.BOG_IRON_ORE.get()));
-        tag(Tags.Blocks.ORE_RATES_SINGULAR).add(key(EcologicaBlocks.BOG_IRON_ORE.get()));
+        tag(Tags.BlockItems.ORES_IRON.block()).add(key(EcologicaBlocks.BOG_IRON_ORE.get()));
+        tag(Tags.BlockItems.ORE_RATES_SINGULAR.block()).add(key(EcologicaBlocks.BOG_IRON_ORE.get()));
         tag(EcologicaTags.Blocks.BOG_IRON_REPLACEABLES).add(
                 key(Blocks.DIRT),
                 key(Blocks.COARSE_DIRT),
@@ -43,8 +40,8 @@ public class EcologicaBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(key(EcologicaBlocks.SMOOTH_BASALT_IRON_ORE.get()));
         tag(BlockTags.NEEDS_STONE_TOOL).add(key(EcologicaBlocks.SMOOTH_BASALT_IRON_ORE.get()));
-        tag(Tags.Blocks.ORES_IRON).add(key(EcologicaBlocks.SMOOTH_BASALT_IRON_ORE.get()));
-        tag(Tags.Blocks.ORE_RATES_DENSE).add(key(EcologicaBlocks.SMOOTH_BASALT_IRON_ORE.get()));
+        tag(Tags.BlockItems.ORES_IRON.block()).add(key(EcologicaBlocks.SMOOTH_BASALT_IRON_ORE.get()));
+        tag(Tags.BlockItems.ORE_RATES_DENSE.block()).add(key(EcologicaBlocks.SMOOTH_BASALT_IRON_ORE.get()));
 
         tag(EcologicaTags.Blocks.TUNDRA_COLUMN_REPLACEABLES).add(
                 key(Blocks.GRASS_BLOCK),
@@ -76,7 +73,7 @@ public class EcologicaBlockTagsProvider extends BlockTagsProvider {
                 key(Blocks.SAND),
                 key(Blocks.DIRT));
     }
-
+//builtinRegistryHolder is deprecated.
     private static ResourceKey<Block> key(Block block) {
         return block.builtInRegistryHolder().key();
     }

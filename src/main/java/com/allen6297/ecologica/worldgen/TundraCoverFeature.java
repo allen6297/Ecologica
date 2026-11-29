@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import org.jspecify.annotations.NonNull;
 
 /**
  * Moss on broken rock, or a shrub only where that rock has already become dirt.
@@ -24,12 +25,12 @@ public record TundraCoverFeature(boolean shrub) implements Feature {
     ).apply(instance, TundraCoverFeature::new));
 
     @Override
-    public MapCodec<TundraCoverFeature> codec() {
+    public @NonNull MapCodec<TundraCoverFeature> codec() {
         return CODEC;
     }
 
     @Override
-    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+    public boolean place(WorldGenLevel level, @NonNull ChunkGenerator chunkGenerator, @NonNull RandomSource random, @NonNull BlockPos origin) {
         BlockPos ground = origin;
         if (!level.getBlockState(origin).isFaceSturdy(level, origin, Direction.UP)) {
             ground = origin.below();

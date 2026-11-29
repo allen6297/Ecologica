@@ -54,8 +54,6 @@ public final class EcologicaLootTableProvider {
             accept(EcologicaBlocks.TUNDRA_MOSS.get(), createSingleItemTable(EcologicaBlocks.TUNDRA_MOSS.get()));
             accept(EcologicaBlocks.ORANGE_STUNTED_SHRUB.get(), createSingleItemTable(EcologicaBlocks.ORANGE_STUNTED_SHRUB.get()));
             accept(EcologicaBlocks.YELLOW_STUNTED_SHRUB.get(), createSingleItemTable(EcologicaBlocks.YELLOW_STUNTED_SHRUB.get()));
-            accept(EcologicaBlocks.DWARF_SPRUCE_LOG.get(), createSingleItemTable(EcologicaBlocks.DWARF_SPRUCE_LOG.get()));
-            accept(EcologicaBlocks.STRIPPED_DWARF_SPRUCE_LOG.get(), createSingleItemTable(EcologicaBlocks.STRIPPED_DWARF_SPRUCE_LOG.get()));
         }
 
         @Override

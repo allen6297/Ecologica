@@ -40,7 +40,7 @@ public final class DwarfSpruce {
             BlockPos trunk = origin.above(y);
             BlockState there = level.getBlockState(trunk);
             if (y == 0 || there.isAir() || there.canBeReplaced()) {
-                level.setBlock(trunk, EcologicaBlocks.DWARF_SPRUCE_LOG.get().defaultBlockState(), 3);
+                level.setBlock(trunk, Blocks.SPRUCE_LOG.defaultBlockState(), 3);
             }
         }
         BlockPos crown = origin.above(TRUNK_HEIGHT - 1);

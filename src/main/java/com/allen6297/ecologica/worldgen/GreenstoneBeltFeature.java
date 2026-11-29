@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import org.jspecify.annotations.NonNull;
 
 /**
  * A smooth-basalt disk is the greenstone belt. Banded iron sits in that disk, one raw iron
@@ -22,12 +23,12 @@ public record GreenstoneBeltFeature() implements Feature {
     public static final MapCodec<GreenstoneBeltFeature> CODEC = MapCodec.unit(GreenstoneBeltFeature::new);
 
     @Override
-    public MapCodec<GreenstoneBeltFeature> codec() {
+    public @NonNull MapCodec<GreenstoneBeltFeature> codec() {
         return CODEC;
     }
 
     @Override
-    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+    public boolean place(@NonNull WorldGenLevel level, @NonNull ChunkGenerator chunkGenerator, @NonNull RandomSource random, @NonNull BlockPos origin) {
         BlockPos surface = findSurface(level, origin);
         if (surface == null) {
             return false;

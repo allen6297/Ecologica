@@ -10,6 +10,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import org.jspecify.annotations.NonNull;
 
 /**
  * One sprouted lichen on the rock. Snow at that spot is cleared; the rest of the snow stays.
@@ -18,12 +19,12 @@ public record SproutedLichenFeature() implements Feature {
     public static final MapCodec<SproutedLichenFeature> CODEC = MapCodec.unit(SproutedLichenFeature::new);
 
     @Override
-    public MapCodec<SproutedLichenFeature> codec() {
+    public @NonNull MapCodec<SproutedLichenFeature> codec() {
         return CODEC;
     }
 
     @Override
-    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+    public boolean place(WorldGenLevel level, @NonNull ChunkGenerator chunkGenerator, @NonNull RandomSource random, @NonNull BlockPos origin) {
         BlockPos ground = origin;
         BlockState here = level.getBlockState(origin);
         if (!here.isFaceSturdy(level, origin, net.minecraft.core.Direction.UP)) {

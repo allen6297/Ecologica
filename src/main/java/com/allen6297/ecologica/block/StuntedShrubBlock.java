@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.NonNull;
 
 /**
  * The short orange or yellow shrub that follows tundra soil. It only holds on dirt,
@@ -23,20 +24,20 @@ public class StuntedShrubBlock extends VegetationBlock {
     }
 
     @Override
-    protected boolean mayPlaceOn(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+    protected boolean mayPlaceOn(BlockState state, net.minecraft.world.level.@NonNull BlockGetter level, @NonNull BlockPos pos) {
         return state.is(Blocks.DIRT);
     }
 
     @Override
-    protected BlockState updateShape(
+    protected @NonNull BlockState updateShape(
             BlockState state,
-            LevelReader level,
-            ScheduledTickAccess ticks,
-            BlockPos pos,
-            Direction direction,
-            BlockPos neighborPos,
-            BlockState neighbor,
-            RandomSource random) {
+            @NonNull LevelReader level,
+            @NonNull ScheduledTickAccess ticks,
+            @NonNull BlockPos pos,
+            @NonNull Direction direction,
+            @NonNull BlockPos neighborPos,
+            @NonNull BlockState neighbor,
+            @NonNull RandomSource random) {
         if (!state.canSurvive(level, pos)) {
             if (level instanceof Level concrete && !concrete.isClientSide()) {
                 Block.popResource(concrete, pos, new ItemStack(this));

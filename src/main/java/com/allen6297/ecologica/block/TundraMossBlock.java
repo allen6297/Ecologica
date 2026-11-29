@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.NonNull;
 
 /**
  * Moss that follows rock the lichen has already broken. It sits on gravel, sand, and dirt.
@@ -87,20 +88,20 @@ public class TundraMossBlock extends CarpetBlock {
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    protected boolean canSurvive(@NonNull BlockState state, @NonNull LevelReader level, @NonNull BlockPos pos) {
         return canSitOn(level, pos);
     }
 
     @Override
-    protected BlockState updateShape(
+    protected @NonNull BlockState updateShape(
             BlockState state,
-            LevelReader level,
-            ScheduledTickAccess ticks,
-            BlockPos pos,
-            Direction direction,
-            BlockPos neighborPos,
-            BlockState neighbor,
-            RandomSource random) {
+            @NonNull LevelReader level,
+            @NonNull ScheduledTickAccess ticks,
+            @NonNull BlockPos pos,
+            @NonNull Direction direction,
+            @NonNull BlockPos neighborPos,
+            @NonNull BlockState neighbor,
+            @NonNull RandomSource random) {
         if (!state.canSurvive(level, pos)) {
             if (level instanceof Level concrete && !concrete.isClientSide()) {
                 Block.popResource(concrete, pos, new ItemStack(this));
@@ -111,7 +112,7 @@ public class TundraMossBlock extends CarpetBlock {
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    protected void randomTick(@NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, @NonNull RandomSource random) {
         if (!isInvited(level, pos)) {
             return;
         }

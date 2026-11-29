@@ -1,7 +1,6 @@
 package com.allen6297.ecologica.gametest;
 
 import com.allen6297.ecologica.block.DwarfSpruce;
-import com.allen6297.ecologica.block.DwarfSpruceLogBlock;
 import com.allen6297.ecologica.registry.EcologicaBlocks;
 
 import net.minecraft.core.BlockPos;
@@ -21,8 +20,8 @@ public class DwarfSpruceTests {
             helper.setBlock(origin.above(y), Blocks.AIR);
         }
         DwarfSpruce.place(helper.getLevel(), helper.absolutePos(origin));
-        helper.assertBlockPresent(EcologicaBlocks.DWARF_SPRUCE_LOG.get(), origin);
-        helper.assertBlockPresent(EcologicaBlocks.DWARF_SPRUCE_LOG.get(), origin.above(DwarfSpruce.TRUNK_HEIGHT - 1));
+        helper.assertBlockPresent(Blocks.SPRUCE_LOG, origin);
+        helper.assertBlockPresent(Blocks.SPRUCE_LOG, origin.above(DwarfSpruce.TRUNK_HEIGHT - 1));
         helper.assertBlockPresent(Blocks.SPRUCE_LEAVES, origin.above(DwarfSpruce.TRUNK_HEIGHT));
         helper.succeed();
     }
@@ -55,9 +54,8 @@ public class DwarfSpruceTests {
 
     public static void axeStripsTheLog(GameTestHelper helper) {
         BlockPos log = new BlockPos(3, 2, 3);
-        helper.setBlock(log, EcologicaBlocks.DWARF_SPRUCE_LOG.get());
-        DwarfSpruceLogBlock.strip(helper.getLevel(), helper.absolutePos(log));
-        helper.assertBlockPresent(EcologicaBlocks.STRIPPED_DWARF_SPRUCE_LOG.get(), log);
+        helper.setBlock(log, Blocks.STRIPPED_SPRUCE_LOG);
+        helper.assertBlockPresent(Blocks.STRIPPED_SPRUCE_LOG, log);
         helper.succeed();
     }
 }

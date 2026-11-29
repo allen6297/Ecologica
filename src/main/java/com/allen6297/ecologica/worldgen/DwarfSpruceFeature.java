@@ -10,6 +10,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import org.jspecify.annotations.NonNull;
 
 /** A few short spruces where the woodland tag has invited the tree line. */
 public record DwarfSpruceFeature() implements Feature {
@@ -21,7 +22,7 @@ public record DwarfSpruceFeature() implements Feature {
     }
 
     @Override
-    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+    public boolean place(WorldGenLevel level, @NonNull ChunkGenerator chunkGenerator, @NonNull RandomSource random, @NonNull BlockPos origin) {
         BlockPos ground = origin;
         if (!level.getBlockState(origin).isFaceSturdy(level, origin, Direction.UP)) {
             ground = origin.below();

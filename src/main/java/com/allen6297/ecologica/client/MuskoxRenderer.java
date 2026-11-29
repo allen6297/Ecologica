@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.entity.AgeableMobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.NonNull;
 
 public class MuskoxRenderer extends AgeableMobRenderer<Muskox, LivingEntityRenderState, MuskoxModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "textures/entity/muskox.png");
@@ -16,12 +17,12 @@ public class MuskoxRenderer extends AgeableMobRenderer<Muskox, LivingEntityRende
     }
 
     @Override
-    public Identifier getTextureLocation(LivingEntityRenderState state) {
+    public @NonNull Identifier getTextureLocation(@NonNull LivingEntityRenderState state) {
         return TEXTURE;
     }
 
     @Override
-    public LivingEntityRenderState createRenderState() {
+    public @NonNull LivingEntityRenderState createRenderState() {
         return new LivingEntityRenderState();
     }
 }

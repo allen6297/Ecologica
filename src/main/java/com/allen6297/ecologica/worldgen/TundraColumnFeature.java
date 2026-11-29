@@ -13,6 +13,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
+import org.jspecify.annotations.NonNull;
 
 /**
  * Deepslate from just above bedrock to the surface, but only for the soil and stone the tag names.
@@ -22,12 +23,12 @@ public record TundraColumnFeature() implements Feature {
     public static final MapCodec<TundraColumnFeature> CODEC = MapCodec.unit(TundraColumnFeature::new);
 
     @Override
-    public MapCodec<TundraColumnFeature> codec() {
+    public @NonNull MapCodec<TundraColumnFeature> codec() {
         return CODEC;
     }
 
     @Override
-    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+    public boolean place(WorldGenLevel level, @NonNull ChunkGenerator chunkGenerator, @NonNull RandomSource random, BlockPos origin) {
         ChunkPos chunk = new ChunkPos(origin.getX() >> 4, origin.getZ() >> 4);
         int fromY = level.getMinY() + 1;
         boolean any = false;
