@@ -21,5 +21,6 @@ public class EcologicaBiomeTagsProvider extends BiomeTagsProvider {
         tag(EcologicaTags.Biomes.HAS_GREENSTONE).add(Biomes.SNOWY_PLAINS);
         tag(EcologicaTags.Biomes.HAS_SPROUTED_LICHEN).add(Biomes.SNOWY_PLAINS);
         tag(EcologicaTags.Biomes.HAS_MUSKOX).add(Biomes.SNOWY_PLAINS);
+        tag(EcologicaTags.Biomes.HAS_LICHEN_WOODLAND).add(Biomes.SNOWY_TAIGA);
     }
 }

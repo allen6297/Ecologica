@@ -85,6 +85,10 @@ public final class EcologicaWorldgen {
     public static final ResourceKey<Feature> STUNTED_SHRUB = feature("stunted_shrub");
     public static final ResourceKey<PlacedFeature> STUNTED_SHRUB_PLACED = placed("stunted_shrub");
 
+    public static final int DWARF_SPRUCE_PER_CHUNK = 1;
+    public static final ResourceKey<Feature> DWARF_SPRUCE = feature("dwarf_spruce");
+    public static final ResourceKey<PlacedFeature> DWARF_SPRUCE_PLACED = placed("dwarf_spruce");
+
     public static void bootstrapFeatures(BootstrapContext<Feature> context) {
         RuleTest wetlandSediment = new TagMatchTest(EcologicaTags.Blocks.BOG_IRON_REPLACEABLES);
         context.register(
@@ -109,6 +113,7 @@ public final class EcologicaWorldgen {
         context.register(SPROUTED_LICHEN, new SproutedLichenFeature());
         context.register(TUNDRA_MOSS, new TundraCoverFeature(false));
         context.register(STUNTED_SHRUB, new TundraCoverFeature(true));
+        context.register(DWARF_SPRUCE, new DwarfSpruceFeature());
     }
 
     public static void bootstrapPlaced(BootstrapContext<PlacedFeature> context) {
@@ -182,6 +187,15 @@ public final class EcologicaWorldgen {
                         features.getOrThrow(STUNTED_SHRUB),
                         List.of(
                                 CountPlacement.of(STUNTED_SHRUB_PER_CHUNK),
+                                InSquarePlacement.spread(),
+                                HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
+                                BiomeFilter.biome())));
+        context.register(
+                DWARF_SPRUCE_PLACED,
+                new PlacedFeature(
+                        features.getOrThrow(DWARF_SPRUCE),
+                        List.of(
+                                CountPlacement.of(DWARF_SPRUCE_PER_CHUNK),
                                 InSquarePlacement.spread(),
                                 HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
                                 BiomeFilter.biome())));

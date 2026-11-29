@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#ecologica:has_lichen_woodland",
+  "features": "ecologica:dwarf_spruce",
+  "step": "vegetal_decoration"
+}
