@@ -1,0 +1,58 @@
+package com.allen6297.ecologica.worldgen;
+
+import com.allen6297.ecologica.block.TundraMossBlock;
+import com.allen6297.ecologica.registry.EcologicaBlocks;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.feature.Feature;
+
+/**
+ * Moss on broken rock, or a shrub only where that rock has already become dirt.
+ */
+public record TundraCoverFeature(boolean shrub) implements Feature {
+    public static final MapCodec<TundraCoverFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            Codec.BOOL.fieldOf("shrub").forGetter(TundraCoverFeature::shrub)
+    ).apply(instance, TundraCoverFeature::new));
+
+    @Override
+    public MapCodec<TundraCoverFeature> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+        BlockPos ground = origin;
+        if (!level.getBlockState(origin).isFaceSturdy(level, origin, Direction.UP)) {
+            ground = origin.below();
+        }
+        BlockPos at = ground.above();
+        BlockState occupied = level.getBlockState(at);
+        if (!occupied.isAir() && !occupied.canBeReplaced()) {
+            return false;
+        }
+        if (this.shrub) {
+            if (!level.getBlockState(ground).is(Blocks.DIRT)) {
+                return false;
+            }
+            BlockState shrub = random.nextBoolean()
+                    ? EcologicaBlocks.ORANGE_STUNTED_SHRUB.get().defaultBlockState()
+                    : EcologicaBlocks.YELLOW_STUNTED_SHRUB.get().defaultBlockState();
+            level.setBlock(at, shrub, 2);
+            return true;
+        }
+        if (!TundraMossBlock.canSitOn(level, at)) {
+            return false;
+        }
+        level.setBlock(at, EcologicaBlocks.TUNDRA_MOSS.get().defaultBlockState(), 2);
+        return true;
+    }
+}

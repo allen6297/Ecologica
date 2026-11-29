@@ -68,6 +68,10 @@ public class EcologicaBlockTagsProvider extends BlockTagsProvider {
                 key(Blocks.SAND),
                 key(Blocks.DIRT),
                 key(Blocks.MUD));
+        tag(EcologicaTags.Blocks.TUNDRA_MOSS_SUPPORTS).add(
+                key(Blocks.GRAVEL),
+                key(Blocks.SAND),
+                key(Blocks.DIRT));
     }
 
     private static ResourceKey<Block> key(Block block) {

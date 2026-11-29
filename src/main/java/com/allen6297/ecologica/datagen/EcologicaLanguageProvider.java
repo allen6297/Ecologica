@@ -22,6 +22,9 @@ public class EcologicaLanguageProvider extends LanguageProvider {
         add(EcologicaBlocks.SMOOTH_BASALT_IRON_ORE.get(), "Smooth Basalt Iron Ore");
         add(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get(), "Sprouted Glow Lichen");
         add(EcologicaBlocks.SHEARED_GLOW_LICHEN.get(), "Sheared Glow Lichen");
+        add(EcologicaBlocks.TUNDRA_MOSS.get(), "Tundra Moss");
+        add(EcologicaBlocks.ORANGE_STUNTED_SHRUB.get(), "Orange Stunted Shrub");
+        add(EcologicaBlocks.YELLOW_STUNTED_SHRUB.get(), "Yellow Stunted Shrub");
         add(EcologicaItems.PHOSPHORUS.get(), "Phosphorus");
         add(EcologicaItems.QIVIUT.get(), "Qiviut");
         add(EcologicaItems.MUSKOX_SPAWN_EGG.get(), "Muskox Spawn Egg");

@@ -15,7 +15,9 @@ What is in the game:
 - **Muskox** spawn in herds of three to five in snowy plains (`ecologica:has_muskox`). They eat ordinary glow lichen and leave the sprouted kind. Adults walk back toward the herd, and when a wolf comes near a calf they take places in a ring around it. Shearing a muskox that has eaten, and that is not packed in with four other muskox, drops qiviut. A crowded group gives nothing. The body drops leather, not meat.
 - **Wolves** can hunt muskox. After a wolf kills one, it stops taking animal targets for two Minecraft days.
 
-Dwarf trees, shrubs, moss that follows weathered rock, the long breeding period after a death, and polar bears are not implemented yet. The muskox model is a plain quadruped placeholder.
+- **Tundra moss** follows gravel, sand, and dirt in the same biomes as sprouted lichen. It does not sit on intact stone. Where two or more moss stand on dirt, one can become an orange or yellow stunted shrub. The shrub only holds on dirt.
+
+Dwarf trees, the long breeding period after a death, and polar bears are not implemented yet. The muskox model is a plain quadruped placeholder. The shrubs are flat cross textures.
 
 ## Requirements
 
@@ -30,7 +32,7 @@ The Gradle wrapper is included. The first run downloads Minecraft, NeoForge, and
 ./gradlew build
 ```
 
-Produces `build/libs/ecologica-0.6.0.jar`.
+Produces `build/libs/ecologica-0.7.0.jar`.
 
 ```bash
 ./gradlew runData
@@ -58,7 +60,7 @@ Launches a dedicated server.
 ./gradlew runGameTestServer
 ```
 
-Runs the fen tests, the tundra tests, and the muskox tests: grazing, the calf ring, qiviut, and a wolf that has already eaten.
+Runs the fen, tundra, muskox, and succession tests. Succession covers moss refusing stone, spreading on broken rock, and a dirt patch becoming a shrub.
 
 Import the repository as a Gradle project in IntelliJ IDEA or Eclipse. If libraries look missing, run `./gradlew --refresh-dependencies`.
 

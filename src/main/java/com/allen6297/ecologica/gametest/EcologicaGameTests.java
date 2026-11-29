@@ -68,6 +68,14 @@ public final class EcologicaGameTests {
             registerFunction(output, "fed_muskox_gives_qiviut", MuskoxTests::fedMuskoxGivesQiviut);
             registerFunction(output, "crowded_herd_gives_no_qiviut", MuskoxTests::crowdedHerdGivesNoQiviut);
             registerFunction(output, "fed_wolf_drops_the_hunt", MuskoxTests::fedWolfDropsTheHunt);
+            registerFunction(output, "moss_refuses_intact_stone", SuccessionTests::mossRefusesIntactStone);
+            registerFunction(output, "moss_sits_on_gravel", SuccessionTests::mossSitsOnGravel);
+            registerFunction(output, "moss_spread_follows_the_tundra_tag", SuccessionTests::spreadFollowsTheTundraTag);
+            registerFunction(output, "moss_does_not_spread_onto_stone", SuccessionTests::spreadRefusesStone);
+            registerFunction(output, "dirt_patch_can_become_a_shrub", SuccessionTests::dirtPatchCanBecomeAShrub);
+            registerFunction(output, "gravel_does_not_become_a_shrub", SuccessionTests::gravelDoesNotBecomeAShrub);
+            registerFunction(output, "lone_moss_on_dirt_stays_moss", SuccessionTests::loneMossOnDirtStaysMoss);
+            registerFunction(output, "shrub_replace_follows_the_tag", SuccessionTests::shrubReplaceFollowsTheTag);
         });
     }
 
@@ -110,7 +118,15 @@ public final class EcologicaGameTests {
                 "ring_waits_without_a_wolf",
                 "fed_muskox_gives_qiviut",
                 "crowded_herd_gives_no_qiviut",
-                "fed_wolf_drops_the_hunt")) {
+                "fed_wolf_drops_the_hunt",
+                "moss_refuses_intact_stone",
+                "moss_sits_on_gravel",
+                "moss_spread_follows_the_tundra_tag",
+                "moss_does_not_spread_onto_stone",
+                "dirt_patch_can_become_a_shrub",
+                "gravel_does_not_become_a_shrub",
+                "lone_moss_on_dirt_stays_moss",
+                "shrub_replace_follows_the_tag")) {
             Identifier id = Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, name);
             event.registerTest(id, new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, id), data));
         }

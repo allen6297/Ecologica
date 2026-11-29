@@ -21,6 +21,9 @@ public final class EcologicaItems {
     public static final DeferredItem<BlockItem> SMOOTH_BASALT_IRON_ORE = ITEMS.registerSimpleBlockItem(EcologicaBlocks.SMOOTH_BASALT_IRON_ORE);
     public static final DeferredItem<BlockItem> SPROUTED_GLOW_LICHEN = ITEMS.registerSimpleBlockItem(EcologicaBlocks.SPROUTED_GLOW_LICHEN);
     public static final DeferredItem<BlockItem> SHEARED_GLOW_LICHEN = ITEMS.registerSimpleBlockItem(EcologicaBlocks.SHEARED_GLOW_LICHEN);
+    public static final DeferredItem<BlockItem> TUNDRA_MOSS = ITEMS.registerSimpleBlockItem(EcologicaBlocks.TUNDRA_MOSS);
+    public static final DeferredItem<BlockItem> ORANGE_STUNTED_SHRUB = ITEMS.registerSimpleBlockItem(EcologicaBlocks.ORANGE_STUNTED_SHRUB);
+    public static final DeferredItem<BlockItem> YELLOW_STUNTED_SHRUB = ITEMS.registerSimpleBlockItem(EcologicaBlocks.YELLOW_STUNTED_SHRUB);
     public static final DeferredItem<Item> PHOSPHORUS = ITEMS.registerSimpleItem("phosphorus");
     public static final DeferredItem<Item> QIVIUT = ITEMS.registerSimpleItem("qiviut");
     public static final DeferredItem<SpawnEggItem> MUSKOX_SPAWN_EGG = ITEMS.registerItem(
