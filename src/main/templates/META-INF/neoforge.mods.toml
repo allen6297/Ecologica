@@ -5,7 +5,7 @@
 # Find more information on toml format here:  https://github.com/toml-lang/toml
 
 # The license for you mod. This is mandatory metadata and allows for easier comprehension of your redistributive properties.
-# "All Rights Reserved" is a placeholder. The project owner has not chosen a license yet; see the README.
+# CC BY-NC-SA 4.0. The full text is LICENSE. Attribution for the vendored art is CREDITS.md.
 license="${mod_license}"
 
 # A URL to refer people to when problems occur with this mod
