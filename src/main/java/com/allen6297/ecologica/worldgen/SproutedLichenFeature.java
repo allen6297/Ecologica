@@ -35,8 +35,11 @@ public record SproutedLichenFeature() implements Feature {
         if (!occupied.isAir() && !occupied.canBeReplaced()) {
             return false;
         }
-        BlockState lichen = EcologicaBlocks.SPROUTED_GLOW_LICHEN.get().defaultBlockState();
         if (!SproutedGlowLichenBlock.canSitOn(level, at)) {
+            return false;
+        }
+        BlockState lichen = SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
+        if (!lichen.canSurvive(level, at)) {
             return false;
         }
         level.setBlock(at, lichen, 2);

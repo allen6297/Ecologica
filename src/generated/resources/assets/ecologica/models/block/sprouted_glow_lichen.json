@@ -1,99 +1,10 @@
 {
+  "ambientocclusion": false,
   "elements": [
     {
       "faces": {
-        "down": {
-          "rotation": 270,
-          "texture": "#fan",
-          "uv": [
-            0,
-            16,
-            16,
-            0
-          ]
-        },
-        "up": {
-          "rotation": 90,
-          "texture": "#fan",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        }
-      },
-      "from": [
-        8.0,
-        0.0,
-        0.0
-      ],
-      "rotation": {
-        "angle": 22.5,
-        "axis": "z",
-        "origin": [
-          8.0,
-          0.0,
-          0.0
-        ],
-        "rescale": false
-      },
-      "shade_direction_override": "up",
-      "to": [
-        24.0,
-        0.0,
-        16.0
-      ]
-    },
-    {
-      "faces": {
-        "down": {
-          "rotation": 90,
-          "texture": "#fan",
-          "uv": [
-            0,
-            16,
-            16,
-            0
-          ]
-        },
-        "up": {
-          "rotation": 270,
-          "texture": "#fan",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        }
-      },
-      "from": [
-        -8.0,
-        0.0,
-        0.0
-      ],
-      "rotation": {
-        "angle": -22.5,
-        "axis": "z",
-        "origin": [
-          8.0,
-          0.0,
-          0.0
-        ],
-        "rescale": false
-      },
-      "shade_direction_override": "up",
-      "to": [
-        8.0,
-        0.0,
-        16.0
-      ]
-    },
-    {
-      "faces": {
-        "down": {
-          "texture": "#fan",
+        "north": {
+          "texture": "#lichen",
           "uv": [
             16,
             0,
@@ -101,51 +12,8 @@
             16
           ]
         },
-        "up": {
-          "texture": "#fan",
-          "uv": [
-            16,
-            16,
-            0,
-            0
-          ]
-        }
-      },
-      "from": [
-        0.0,
-        0.0,
-        8.0
-      ],
-      "rotation": {
-        "angle": -22.5,
-        "axis": "x",
-        "origin": [
-          0.0,
-          0.0,
-          8.0
-        ],
-        "rescale": false
-      },
-      "shade_direction_override": "up",
-      "to": [
-        16.0,
-        0.0,
-        24.0
-      ]
-    },
-    {
-      "faces": {
-        "down": {
-          "texture": "#fan",
-          "uv": [
-            0,
-            16,
-            16,
-            0
-          ]
-        },
-        "up": {
-          "texture": "#fan",
+        "south": {
+          "texture": "#lichen",
           "uv": [
             0,
             0,
@@ -157,61 +25,17 @@
       "from": [
         0.0,
         0.0,
-        -8.0
-      ],
-      "rotation": {
-        "angle": 22.5,
-        "axis": "x",
-        "origin": [
-          0.0,
-          0.0,
-          8.0
-        ],
-        "rescale": false
-      },
-      "shade_direction_override": "up",
-      "to": [
-        16.0,
-        0.0,
-        8.0
-      ]
-    },
-    {
-      "faces": {
-        "down": {
-          "texture": "#texture",
-          "uv": [
-            0,
-            16,
-            16,
-            0
-          ]
-        },
-        "up": {
-          "texture": "#texture",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        }
-      },
-      "from": [
-        0.0,
-        0.25,
-        0.0
+        0.1
       ],
       "to": [
         16.0,
-        0.25,
-        16.0
+        16.0,
+        0.1
       ]
     }
   ],
   "textures": {
-    "fan": "ecologica:block/sprouted_glow_lichen_fan",
-    "particle": "ecologica:block/sprouted_glow_lichen",
-    "texture": "ecologica:block/sprouted_glow_lichen_mat"
+    "lichen": "ecologica:block/sprouted_glow_lichen",
+    "particle": "ecologica:block/sprouted_glow_lichen"
   }
 }

@@ -8,8 +8,14 @@ import com.allen6297.ecologica.worldgen.GreenstoneBeltFeature;
 import com.allen6297.ecologica.worldgen.TundraColumnFeature;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.MultifaceBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.PositionalRandomFactory;
 
 /**
  * The tundra column, the greenstone belt, and the lichen that eats the rock.
@@ -58,7 +64,7 @@ public class TundraTests {
     public static void stoneWeathersToGravel(@NonNull GameTestHelper helper) {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.STONE);
-        helper.setBlock(lichen, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
+        helper.setBlock(lichen, SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
         if (!SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen))) {
             helper.fail("stone under sprouted lichen should weather");
         }
@@ -69,7 +75,7 @@ public class TundraTests {
     public static void gravelWeathersToSand(@NonNull GameTestHelper helper) {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.GRAVEL);
-        helper.setBlock(lichen, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
+        helper.setBlock(lichen, SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
         SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen));
         helper.assertBlockPresent(Blocks.SAND, lichen.below());
         helper.succeed();
@@ -78,7 +84,7 @@ public class TundraTests {
     public static void sandWeathersToSoil(@NonNull GameTestHelper helper) {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.SAND);
-        helper.setBlock(lichen, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
+        helper.setBlock(lichen, SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
         SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen));
         helper.assertBlockPresent(Blocks.DIRT, lichen.below());
         helper.succeed();
@@ -87,7 +93,7 @@ public class TundraTests {
     public static void mudDoesNotWeather(@NonNull GameTestHelper helper) {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.MUD);
-        helper.setBlock(lichen, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
+        helper.setBlock(lichen, SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
         if (SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen))) {
             helper.fail("mud is not the lichen's substrate");
         }
@@ -98,7 +104,7 @@ public class TundraTests {
     public static void shearsHaltWeathering(@NonNull GameTestHelper helper) {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.STONE);
-        helper.setBlock(lichen, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
+        helper.setBlock(lichen, SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
         SproutedGlowLichenBlock.shear(helper.getLevel(), helper.absolutePos(lichen));
         helper.assertBlockPresent(EcologicaBlocks.SHEARED_GLOW_LICHEN.get(), lichen);
         if (SproutedGlowLichenBlock.tryWeather(helper.getLevel(), helper.absolutePos(lichen))) {
@@ -111,7 +117,7 @@ public class TundraTests {
     public static void shadeHaltsWeathering(@NonNull GameTestHelper helper) {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.STONE);
-        helper.setBlock(lichen, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
+        helper.setBlock(lichen, SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
         helper.setBlock(lichen.above(), Blocks.STONE);
         if (SproutedGlowLichenBlock.seesSun(helper.getLevel(), helper.absolutePos(lichen))) {
             helper.fail("a block overhead should keep the lichen from working");
@@ -123,26 +129,86 @@ public class TundraTests {
         helper.succeed();
     }
 
-    public static void lichenSpreadsWithinEight(@NonNull GameTestHelper helper) {
-        BlockPos origin = new BlockPos(1, 2, 1);
-        BlockPos target = new BlockPos(1, 2, 4);
-        helper.setBlock(origin.below(), Blocks.DEEPSLATE);
-        helper.setBlock(origin, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
-        helper.setBlock(target.below(), Blocks.STONE);
-        helper.setBlock(target, Blocks.AIR);
-        if (!SproutedGlowLichenBlock.spreadToward(helper.getLevel(), helper.absolutePos(origin), helper.absolutePos(target))) {
-            helper.fail("ordinary lichen should spread a few blocks onto open rock");
+    public static void sproutedSpreadsOntoAnAdjacentFace(@NonNull GameTestHelper helper) {
+        BlockPos origin = new BlockPos(2, 2, 2);
+        BlockPos adjacent = origin.south();
+        helper.setBlock(origin.below(), Blocks.STONE);
+        helper.setBlock(adjacent.below(), Blocks.STONE);
+        helper.setBlock(origin, SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
+        helper.setBlock(adjacent, Blocks.AIR);
+        if (!SproutedGlowLichenBlock.spreadFromFace(helper.getLevel(), helper.absolutePos(origin), Direction.DOWN, Direction.SOUTH)) {
+            helper.fail("sprouted lichen should grow a face onto the next rock");
         }
-        helper.assertBlockPresent(Blocks.GLOW_LICHEN, target);
+        helper.assertBlockPresent(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get(), adjacent);
+        if (!MultifaceBlock.hasFace(helper.getBlockState(adjacent), Direction.DOWN)) {
+            helper.fail("the new lichen should hold the floor, the same way the parent does");
+        }
+        helper.assertBlockPresent(Blocks.AIR, adjacent.south());
         helper.succeed();
     }
 
-    public static void lichenDoesNotSpreadPastEight(@NonNull GameTestHelper helper) {
-        BlockPos origin = helper.absolutePos(new BlockPos(1, 2, 1));
-        BlockPos target = origin.offset(0, 0, SproutedGlowLichenBlock.SPREAD_RANGE + 1);
-        if (SproutedGlowLichenBlock.spreadToward(helper.getLevel(), origin, target)) {
-            helper.fail("spread should stop at about eight blocks");
+    public static void shearedLichenDoesNotSpread(@NonNull GameTestHelper helper) {
+        BlockPos origin = new BlockPos(2, 2, 2);
+        helper.setBlock(origin.below(), Blocks.STONE);
+        helper.setBlock(origin.south().below(), Blocks.STONE);
+        helper.setBlock(origin, SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
+        SproutedGlowLichenBlock.shear(helper.getLevel(), helper.absolutePos(origin));
+        if (SproutedGlowLichenBlock.spreadFromFace(helper.getLevel(), helper.absolutePos(origin), Direction.DOWN, Direction.SOUTH)) {
+            helper.fail("sheared lichen stays where it was cut");
         }
+        helper.assertBlockPresent(Blocks.AIR, origin.south());
+        if (SproutedGlowLichenBlock.roll(new FixedInt(0), SproutedGlowLichenBlock.SPREAD_ODDS)) {
+            // A zero roll is a hit. Sheared lichen never reaches this roll because it does not tick,
+            // and spreadFromFace already refused it.
+        } else {
+            helper.fail("a zero from the random source should be the tick that spreads");
+        }
+        if (SproutedGlowLichenBlock.roll(new FixedInt(1), SproutedGlowLichenBlock.SPREAD_ODDS)) {
+            helper.fail("any other roll should wait");
+        }
+        helper.succeed();
+    }
+
+    public static void glowLichenBecomesSproutedAndKeepsItsFaces(@NonNull GameTestHelper helper) {
+        helper.setBiome(Biomes.SNOWY_PLAINS);
+        BlockPos lichen = new BlockPos(3, 2, 3);
+        helper.setBlock(lichen.below(), Blocks.STONE);
+        helper.setBlock(lichen.north(), Blocks.STONE);
+        BlockState glow = Blocks.GLOW_LICHEN.defaultBlockState()
+                .setValue(MultifaceBlock.getFaceProperty(Direction.DOWN), true)
+                .setValue(MultifaceBlock.getFaceProperty(Direction.NORTH), true);
+        helper.setBlock(lichen, glow);
+        if (!SproutedGlowLichenBlock.tryConvert(helper.getLevel(), helper.absolutePos(lichen), glow)) {
+            helper.fail("ordinary glow lichen in sunlight and an invited biome should sprout");
+        }
+        BlockState sprouted = helper.getBlockState(lichen);
+        if (!sprouted.is(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get())
+                || !MultifaceBlock.hasFace(sprouted, Direction.DOWN)
+                || !MultifaceBlock.hasFace(sprouted, Direction.NORTH)
+                || MultifaceBlock.hasFace(sprouted, Direction.UP)) {
+            helper.fail("sprouting should keep the faces the glow lichen already had");
+        }
+        if (SproutedGlowLichenBlock.roll(new FixedInt(1), SproutedGlowLichenBlock.CONVERT_ODDS)) {
+            helper.fail("conversion should miss when the roll is not zero");
+        }
+        helper.succeed();
+    }
+
+    public static void glowLichenStaysOrdinaryOutsideTheBiomeOrTheSun(@NonNull GameTestHelper helper) {
+        BlockPos lichen = new BlockPos(3, 2, 3);
+        helper.setBlock(lichen.below(), Blocks.STONE);
+        BlockState glow = Blocks.GLOW_LICHEN.defaultBlockState().setValue(MultifaceBlock.getFaceProperty(Direction.DOWN), true);
+        helper.setBiome(Biomes.PLAINS);
+        helper.setBlock(lichen, glow);
+        if (SproutedGlowLichenBlock.tryConvert(helper.getLevel(), helper.absolutePos(lichen), glow)) {
+            helper.fail("glow lichen outside the sprouted-lichen biomes should stay ordinary");
+        }
+        helper.setBiome(Biomes.SNOWY_PLAINS);
+        helper.setBlock(lichen.above(), Blocks.STONE);
+        if (SproutedGlowLichenBlock.tryConvert(helper.getLevel(), helper.absolutePos(lichen), glow)) {
+            helper.fail("shade should keep ordinary glow lichen from sprouting");
+        }
+        helper.assertBlockPresent(Blocks.GLOW_LICHEN, lichen);
         helper.succeed();
     }
 
@@ -158,6 +224,67 @@ public class TundraTests {
                 net.minecraft.world.level.block.BonemealSource.INTERACTION,
                 net.minecraft.world.item.Items.BONE_MEAL.getDefaultInstance()));
         helper.assertBlockPresent(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get(), lichen);
+        if (!MultifaceBlock.hasFace(helper.getBlockState(lichen), Direction.DOWN)) {
+            helper.fail("bonemeal on a floor lichen should leave it holding that floor");
+        }
         helper.succeed();
+    }
+
+    /** nextInt always returns this value, so a spread or conversion roll can be forced. */
+    private static final class FixedInt implements RandomSource {
+        private final int value;
+
+        private FixedInt(int value) {
+            this.value = value;
+        }
+
+        @Override
+        public int nextInt() {
+            return this.value;
+        }
+
+        @Override
+        public int nextInt(int bound) {
+            return Math.floorMod(this.value, bound);
+        }
+
+        @Override
+        public long nextLong() {
+            return this.value;
+        }
+
+        @Override
+        public boolean nextBoolean() {
+            return this.value == 0;
+        }
+
+        @Override
+        public float nextFloat() {
+            return 0.0F;
+        }
+
+        @Override
+        public double nextDouble() {
+            return 0.0;
+        }
+
+        @Override
+        public double nextGaussian() {
+            return 0.0;
+        }
+
+        @Override
+        public void setSeed(long seed) {
+        }
+
+        @Override
+        public RandomSource fork() {
+            return this;
+        }
+
+        @Override
+        public PositionalRandomFactory forkPositional() {
+            throw new UnsupportedOperationException();
+        }
     }
 }
