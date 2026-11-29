@@ -4,6 +4,9 @@ import java.util.Optional;
 
 import org.jspecify.annotations.NonNull;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+
 import com.allen6297.ecologica.Ecologica;
 import com.allen6297.ecologica.registry.EcologicaBlocks;
 import com.allen6297.ecologica.registry.EcologicaItems;
@@ -40,7 +43,7 @@ public class EcologicaModelProvider extends ModelProvider {
         blockModels.createTrivialCube(EcologicaBlocks.DRIED_FEN_SOIL.get());
         carpet(blockModels, EcologicaBlocks.FEN_MOSS.get());
         blockModels.createTrivialCube(EcologicaBlocks.SMOOTH_BASALT_IRON_ORE.get());
-        carpet(blockModels, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
+        sproutedLichen(blockModels);
         carpet(blockModels, EcologicaBlocks.SHEARED_GLOW_LICHEN.get());
         carpet(blockModels, EcologicaBlocks.TUNDRA_MOSS.get());
         cross(blockModels, EcologicaBlocks.ORANGE_STUNTED_SHRUB.get());
@@ -49,6 +52,84 @@ public class EcologicaModelProvider extends ModelProvider {
         itemModels.generateFlatItem(EcologicaItems.PHOSPHORUS.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(EcologicaItems.QIVIUT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(EcologicaItems.MUSKOX_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
+    }
+
+    /**
+     * Klei Wright's ground lichen: a flat mat plus four lifted fans.
+     * Texture paths are rewritten into this mod's namespace. The geometry is unchanged.
+     */
+    private static void sproutedLichen(BlockModelGenerators blockModels) {
+        Block block = EcologicaBlocks.SPROUTED_GLOW_LICHEN.get();
+        Identifier model = Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "block/sprouted_glow_lichen");
+        blockModels.modelOutput.accept(model, EcologicaModelProvider::groundLichenModel);
+        blockModels.blockStateOutput.accept(
+                BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(model)));
+    }
+
+    private static JsonObject groundLichenModel() {
+        JsonObject root = new JsonObject();
+        JsonObject textures = new JsonObject();
+        textures.addProperty("fan", "ecologica:block/sprouted_glow_lichen_fan");
+        textures.addProperty("texture", "ecologica:block/sprouted_glow_lichen_mat");
+        textures.addProperty("particle", "ecologica:block/sprouted_glow_lichen");
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        elements.add(fan(8, 0, 0, 24, 0, 16, "z", 8, 0, 0, 22.5, 90, 270, false));
+        elements.add(fan(-8, 0, 0, 8, 0, 16, "z", 8, 0, 0, -22.5, 270, 90, false));
+        elements.add(fan(0, 0, 8, 16, 0, 24, "x", 0, 0, 8, -22.5, 0, 0, true));
+        elements.add(fan(0, 0, -8, 16, 0, 8, "x", 0, 0, 8, 22.5, 0, 0, false));
+        JsonObject mat = new JsonObject();
+        mat.add("from", nums(0, 0.25, 0));
+        mat.add("to", nums(16, 0.25, 16));
+        JsonObject faces = new JsonObject();
+        faces.add("down", uvFace(0, 16, 16, 0, "#texture", 0));
+        faces.add("up", uvFace(0, 0, 16, 16, "#texture", 0));
+        mat.add("faces", faces);
+        elements.add(mat);
+        root.add("elements", elements);
+        return root;
+    }
+
+    private static JsonObject fan(double x1, double y1, double z1, double x2, double y2, double z2,
+            String axis, double ox, double oy, double oz, double angle, int upRot, int downRot, boolean flipped) {
+        JsonObject element = new JsonObject();
+        element.add("from", nums(x1, y1, z1));
+        element.add("to", nums(x2, y2, z2));
+        JsonObject rotation = new JsonObject();
+        rotation.add("origin", nums(ox, oy, oz));
+        rotation.addProperty("axis", axis);
+        rotation.addProperty("angle", angle);
+        rotation.addProperty("rescale", false);
+        element.add("rotation", rotation);
+        element.addProperty("shade_direction_override", "up");
+        JsonObject faces = new JsonObject();
+        faces.add("up", flipped ? uvFace(16, 16, 0, 0, "#fan", upRot) : uvFace(0, 0, 16, 16, "#fan", upRot));
+        faces.add("down", flipped ? uvFace(16, 0, 0, 16, "#fan", downRot) : uvFace(0, 16, 16, 0, "#fan", downRot));
+        element.add("faces", faces);
+        return element;
+    }
+
+    private static JsonObject uvFace(int u1, int v1, int u2, int v2, String texture, int rotation) {
+        JsonObject face = new JsonObject();
+        JsonArray uv = new JsonArray();
+        uv.add(u1);
+        uv.add(v1);
+        uv.add(u2);
+        uv.add(v2);
+        face.add("uv", uv);
+        face.addProperty("texture", texture);
+        if (rotation != 0) {
+            face.addProperty("rotation", rotation);
+        }
+        return face;
+    }
+
+    private static JsonArray nums(double x, double y, double z) {
+        JsonArray array = new JsonArray();
+        array.add(x);
+        array.add(y);
+        array.add(z);
+        return array;
     }
 
     private static void carpet(BlockModelGenerators blockModels, Block block) {
