@@ -25,6 +25,8 @@ public class EcologicaLanguageProvider extends LanguageProvider {
         add(EcologicaBlocks.TUNDRA_MOSS.get(), "Tundra Moss");
         add(EcologicaBlocks.ORANGE_STUNTED_SHRUB.get(), "Orange Stunted Shrub");
         add(EcologicaBlocks.YELLOW_STUNTED_SHRUB.get(), "Yellow Stunted Shrub");
+        add(EcologicaBlocks.DWARF_SPRUCE_LOG.get(), "Dwarf Spruce Log");
+        add(EcologicaBlocks.STRIPPED_DWARF_SPRUCE_LOG.get(), "Stripped Dwarf Spruce Log");
         add(EcologicaItems.PHOSPHORUS.get(), "Phosphorus");
         add(EcologicaItems.QIVIUT.get(), "Qiviut");
         add(EcologicaItems.MUSKOX_SPAWN_EGG.get(), "Muskox Spawn Egg");

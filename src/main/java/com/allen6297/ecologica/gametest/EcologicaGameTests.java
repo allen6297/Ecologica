@@ -76,6 +76,10 @@ public final class EcologicaGameTests {
             registerFunction(output, "gravel_does_not_become_a_shrub", SuccessionTests::gravelDoesNotBecomeAShrub);
             registerFunction(output, "lone_moss_on_dirt_stays_moss", SuccessionTests::loneMossOnDirtStaysMoss);
             registerFunction(output, "shrub_replace_follows_the_tag", SuccessionTests::shrubReplaceFollowsTheTag);
+            registerFunction(output, "dwarf_spruce_is_a_short_trunk", DwarfSpruceTests::placeBuildsAShortTrunk);
+            registerFunction(output, "spruce_growth_follows_the_woodland_tag", DwarfSpruceTests::growthFollowsTheWoodlandTag);
+            registerFunction(output, "first_sapling_stage_stays_a_sapling", DwarfSpruceTests::firstStageDoesNotSkipTheSapling);
+            registerFunction(output, "axe_strips_dwarf_spruce", DwarfSpruceTests::axeStripsTheLog);
         });
     }
 
@@ -126,7 +130,11 @@ public final class EcologicaGameTests {
                 "dirt_patch_can_become_a_shrub",
                 "gravel_does_not_become_a_shrub",
                 "lone_moss_on_dirt_stays_moss",
-                "shrub_replace_follows_the_tag")) {
+                "shrub_replace_follows_the_tag",
+                "dwarf_spruce_is_a_short_trunk",
+                "spruce_growth_follows_the_woodland_tag",
+                "first_sapling_stage_stays_a_sapling",
+                "axe_strips_dwarf_spruce")) {
             Identifier id = Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, name);
             event.registerTest(id, new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, id), data));
         }

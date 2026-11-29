@@ -28,6 +28,8 @@ public final class EcologicaCreativeTabs {
                 output.accept(EcologicaItems.TUNDRA_MOSS.get());
                 output.accept(EcologicaItems.ORANGE_STUNTED_SHRUB.get());
                 output.accept(EcologicaItems.YELLOW_STUNTED_SHRUB.get());
+                output.accept(EcologicaItems.DWARF_SPRUCE_LOG.get());
+                output.accept(EcologicaItems.STRIPPED_DWARF_SPRUCE_LOG.get());
                 output.accept(EcologicaItems.PHOSPHORUS.get());
                 output.accept(EcologicaItems.QIVIUT.get());
                 output.accept(EcologicaItems.MUSKOX_SPAWN_EGG.get());

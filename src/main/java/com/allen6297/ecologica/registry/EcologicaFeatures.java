@@ -1,6 +1,7 @@
 package com.allen6297.ecologica.registry;
 
 import com.allen6297.ecologica.Ecologica;
+import com.allen6297.ecologica.worldgen.DwarfSpruceFeature;
 import com.allen6297.ecologica.worldgen.GreenstoneBeltFeature;
 import com.allen6297.ecologica.worldgen.SproutedLichenFeature;
 import com.allen6297.ecologica.worldgen.TundraColumnFeature;
@@ -24,6 +25,8 @@ public final class EcologicaFeatures {
             TYPES.register("sprouted_lichen", () -> SproutedLichenFeature.CODEC);
     public static final DeferredHolder<MapCodec<? extends Feature>, MapCodec<TundraCoverFeature>> TUNDRA_COVER =
             TYPES.register("tundra_cover", () -> TundraCoverFeature.CODEC);
+    public static final DeferredHolder<MapCodec<? extends Feature>, MapCodec<DwarfSpruceFeature>> DWARF_SPRUCE =
+            TYPES.register("dwarf_spruce", () -> DwarfSpruceFeature.CODEC);
 
     private EcologicaFeatures() {}
 }

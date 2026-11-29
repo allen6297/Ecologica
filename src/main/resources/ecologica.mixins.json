@@ -2,8 +2,9 @@
   "required": true,
   "package": "com.allen6297.ecologica.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [
-    "BuiltinTestFunctionsMixin"
+    "mixins": [
+    "BuiltinTestFunctionsMixin",
+    "SaplingBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1

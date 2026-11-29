@@ -21,6 +21,9 @@ public class EcologicaBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        tag(BlockTags.MINEABLE_WITH_AXE).add(
+                key(EcologicaBlocks.DWARF_SPRUCE_LOG.get()),
+                key(EcologicaBlocks.STRIPPED_DWARF_SPRUCE_LOG.get()));
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
                 key(EcologicaBlocks.BOG_IRON_ORE.get()),
                 key(EcologicaBlocks.PEAT.get()),
