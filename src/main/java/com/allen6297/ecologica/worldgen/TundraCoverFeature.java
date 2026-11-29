@@ -30,7 +30,7 @@ public record TundraCoverFeature(boolean shrub) implements Feature {
     }
 
     @Override
-    public boolean place(WorldGenLevel level, @NonNull ChunkGenerator chunkGenerator, @NonNull RandomSource random, @NonNull BlockPos origin) {
+    public boolean place(@NonNull WorldGenLevel level, @NonNull ChunkGenerator chunkGenerator, @NonNull RandomSource random, @NonNull BlockPos origin) {
         BlockPos ground = origin;
         if (!level.getBlockState(origin).isFaceSturdy(level, origin, Direction.UP)) {
             ground = origin.below();

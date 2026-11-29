@@ -1,6 +1,8 @@
 package com.allen6297.ecologica.entity;
 
 import java.util.Comparator;
+
+import org.jspecify.annotations.NonNull;
 import java.util.List;
 import java.util.Optional;
 
@@ -33,7 +35,7 @@ public final class MuskoxHerd {
 
     private MuskoxHerd() {}
 
-    public static boolean tryGraze(Muskox muskox) {
+    public static boolean tryGraze(@NonNull Muskox muskox) {
         Level level = muskox.level();
         BlockPos feet = muskox.blockPosition();
         BlockPos[] spots = {feet, feet.below(), feet.north(), feet.south(), feet.east(), feet.west()};
@@ -51,20 +53,20 @@ public final class MuskoxHerd {
         return false;
     }
 
-    public static int othersNearby(Muskox muskox) {
+    public static int othersNearby(@NonNull Muskox muskox) {
         AABB box = muskox.getBoundingBox().inflate(HERD_RADIUS);
         return muskox.level().getEntitiesOfClass(Muskox.class, box, other -> other != muskox && other.isAlive()).size();
     }
 
     /** Qiviut only from a muskox that has eaten and still has room. A crowded pen gives nothing. */
-    public static ItemStack qiviutDrop(Muskox muskox) {
+    public static @NonNull ItemStack qiviutDrop(@NonNull Muskox muskox) {
         if (!muskox.isFed() || othersNearby(muskox) >= CROWD) {
             return ItemStack.EMPTY;
         }
         return new ItemStack(EcologicaItems.QIVIUT.get());
     }
 
-    public static Optional<Muskox> herdMate(Muskox muskox) {
+    public static @NonNull Optional<Muskox> herdMate(@NonNull Muskox muskox) {
         if (muskox.isBaby()) {
             return Optional.empty();
         }
@@ -79,7 +81,7 @@ public final class MuskoxHerd {
      * A slot on a circle around the nearest calf, once a wolf is close enough to matter.
      * Adults sort by id so two muskox do not pick the same place.
      */
-    public static Optional<Vec3> ringSlot(Muskox muskox) {
+    public static @NonNull Optional<Vec3> ringSlot(@NonNull Muskox muskox) {
         if (muskox.isBaby()) {
             return Optional.empty();
         }

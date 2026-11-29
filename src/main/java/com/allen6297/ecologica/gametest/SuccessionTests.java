@@ -1,5 +1,7 @@
 package com.allen6297.ecologica.gametest;
 
+import org.jspecify.annotations.NonNull;
+
 import com.allen6297.ecologica.block.TundraMossBlock;
 import com.allen6297.ecologica.registry.EcologicaBlocks;
 
@@ -13,7 +15,7 @@ import net.minecraft.world.level.block.Blocks;
  * Moss follows broken rock. A shrub only appears once that rock is dirt and the moss has company.
  */
 public class SuccessionTests {
-    public static void mossRefusesIntactStone(GameTestHelper helper) {
+    public static void mossRefusesIntactStone(@NonNull GameTestHelper helper) {
         BlockPos moss = new BlockPos(3, 2, 3);
         helper.setBlock(moss.below(), Blocks.STONE);
         helper.setBlock(moss, EcologicaBlocks.TUNDRA_MOSS.get());
@@ -23,7 +25,7 @@ public class SuccessionTests {
         helper.succeed();
     }
 
-    public static void mossSitsOnGravel(GameTestHelper helper) {
+    public static void mossSitsOnGravel(@NonNull GameTestHelper helper) {
         BlockPos moss = new BlockPos(3, 2, 3);
         helper.setBlock(moss.below(), Blocks.GRAVEL);
         if (!TundraMossBlock.canSitOn(helper.getLevel(), helper.absolutePos(moss.below().above()))) {
@@ -32,7 +34,7 @@ public class SuccessionTests {
         helper.succeed();
     }
 
-    public static void spreadFollowsTheTundraTag(GameTestHelper helper) {
+    public static void spreadFollowsTheTundraTag(@NonNull GameTestHelper helper) {
         BlockPos origin = new BlockPos(3, 2, 3);
         BlockPos target = origin.east();
         helper.setBlock(origin.below(), Blocks.GRAVEL);
@@ -51,7 +53,7 @@ public class SuccessionTests {
         helper.succeed();
     }
 
-    public static void spreadRefusesStone(GameTestHelper helper) {
+    public static void spreadRefusesStone(@NonNull GameTestHelper helper) {
         BlockPos origin = new BlockPos(3, 2, 3);
         BlockPos target = origin.east();
         helper.setBlock(origin.below(), Blocks.GRAVEL);
@@ -63,7 +65,7 @@ public class SuccessionTests {
         helper.succeed();
     }
 
-    public static void dirtPatchCanBecomeAShrub(GameTestHelper helper) {
+    public static void dirtPatchCanBecomeAShrub(@NonNull GameTestHelper helper) {
         BlockPos moss = new BlockPos(3, 2, 3);
         helper.setBlock(moss.below(), Blocks.DIRT);
         helper.setBlock(moss.east().below(), Blocks.DIRT);
@@ -75,7 +77,7 @@ public class SuccessionTests {
         helper.succeed();
     }
 
-    public static void gravelDoesNotBecomeAShrub(GameTestHelper helper) {
+    public static void gravelDoesNotBecomeAShrub(@NonNull GameTestHelper helper) {
         BlockPos moss = new BlockPos(3, 2, 3);
         helper.setBlock(moss.below(), Blocks.GRAVEL);
         helper.setBlock(moss.east().below(), Blocks.GRAVEL);
@@ -87,7 +89,7 @@ public class SuccessionTests {
         helper.succeed();
     }
 
-    public static void loneMossOnDirtStaysMoss(GameTestHelper helper) {
+    public static void loneMossOnDirtStaysMoss(@NonNull GameTestHelper helper) {
         BlockPos moss = new BlockPos(3, 2, 3);
         helper.setBlock(moss.below(), Blocks.DIRT);
         helper.setBlock(moss, EcologicaBlocks.TUNDRA_MOSS.get());
@@ -97,7 +99,7 @@ public class SuccessionTests {
         helper.succeed();
     }
 
-    public static void shrubReplaceFollowsTheTag(GameTestHelper helper) {
+    public static void shrubReplaceFollowsTheTag(@NonNull GameTestHelper helper) {
         BlockPos moss = new BlockPos(3, 2, 3);
         helper.setBlock(moss.below(), Blocks.DIRT);
         helper.setBlock(moss.east().below(), Blocks.DIRT);

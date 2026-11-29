@@ -1,5 +1,7 @@
 package com.allen6297.ecologica.gametest;
 
+import org.jspecify.annotations.NonNull;
+
 import com.allen6297.ecologica.entity.Muskox;
 import com.allen6297.ecologica.entity.MuskoxHerd;
 import com.allen6297.ecologica.entity.PredatorSatiation;
@@ -19,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
  * Grazing, the calf ring, and a wolf that has already eaten.
  */
 public class MuskoxTests {
-    public static void grazesUnsproutedLichen(GameTestHelper helper) {
+    public static void grazesUnsproutedLichen(@NonNull GameTestHelper helper) {
         Muskox muskox = helper.spawnWithNoFreeWill(EcologicaEntities.MUSKOX.get(), new BlockPos(3, 2, 3));
         helper.setBlock(new BlockPos(3, 2, 3), Blocks.GLOW_LICHEN);
         if (!MuskoxHerd.tryGraze(muskox)) {
@@ -32,7 +34,7 @@ public class MuskoxTests {
         helper.succeed();
     }
 
-    public static void doesNotEatSproutedLichen(GameTestHelper helper) {
+    public static void doesNotEatSproutedLichen(@NonNull GameTestHelper helper) {
         Muskox muskox = helper.spawnWithNoFreeWill(EcologicaEntities.MUSKOX.get(), new BlockPos(3, 2, 3));
         helper.setBlock(new BlockPos(3, 2, 2), Blocks.DEEPSLATE);
         helper.setBlock(new BlockPos(3, 3, 2), EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
@@ -43,7 +45,7 @@ public class MuskoxTests {
         helper.succeed();
     }
 
-    public static void ringFormsAroundACalf(GameTestHelper helper) {
+    public static void ringFormsAroundACalf(@NonNull GameTestHelper helper) {
         Muskox calf = helper.spawnWithNoFreeWill(EcologicaEntities.MUSKOX.get(), new BlockPos(3, 2, 3));
         calf.setBaby(true);
         Muskox adult = helper.spawnWithNoFreeWill(EcologicaEntities.MUSKOX.get(), new BlockPos(2, 2, 3));
@@ -60,7 +62,7 @@ public class MuskoxTests {
         helper.succeed();
     }
 
-    public static void ringWaitsWithoutAWolf(GameTestHelper helper) {
+    public static void ringWaitsWithoutAWolf(@NonNull GameTestHelper helper) {
         Muskox calf = helper.spawnWithNoFreeWill(EcologicaEntities.MUSKOX.get(), new BlockPos(3, 2, 3));
         calf.setBaby(true);
         Muskox adult = helper.spawnWithNoFreeWill(EcologicaEntities.MUSKOX.get(), new BlockPos(2, 2, 3));
@@ -70,7 +72,7 @@ public class MuskoxTests {
         helper.succeed();
     }
 
-    public static void fedMuskoxGivesQiviut(GameTestHelper helper) {
+    public static void fedMuskoxGivesQiviut(@NonNull GameTestHelper helper) {
         Muskox muskox = helper.spawnWithNoFreeWill(EcologicaEntities.MUSKOX.get(), new BlockPos(3, 2, 3));
         muskox.setFed(true);
         ItemStack drop = MuskoxHerd.qiviutDrop(muskox);
@@ -80,7 +82,7 @@ public class MuskoxTests {
         helper.succeed();
     }
 
-    public static void crowdedHerdGivesNoQiviut(GameTestHelper helper) {
+    public static void crowdedHerdGivesNoQiviut(@NonNull GameTestHelper helper) {
         Muskox fed = helper.spawnWithNoFreeWill(EcologicaEntities.MUSKOX.get(), new BlockPos(3, 2, 3));
         fed.setFed(true);
         helper.spawnWithNoFreeWill(EcologicaEntities.MUSKOX.get(), new BlockPos(3, 2, 2));
@@ -93,7 +95,7 @@ public class MuskoxTests {
         helper.succeed();
     }
 
-    public static void fedWolfDropsTheHunt(GameTestHelper helper) {
+    public static void fedWolfDropsTheHunt(@NonNull GameTestHelper helper) {
         Wolf wolf = helper.spawnWithNoFreeWill(EntityTypes.WOLF, new BlockPos(2, 2, 2));
         Muskox muskox = helper.spawnWithNoFreeWill(EcologicaEntities.MUSKOX.get(), new BlockPos(4, 2, 2));
         wolf.setTarget(muskox);

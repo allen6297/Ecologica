@@ -2,6 +2,8 @@ package com.allen6297.ecologica.gametest;
 
 import java.util.List;
 
+import org.jspecify.annotations.NonNull;
+
 import com.allen6297.ecologica.block.FenMossBlock;
 import com.allen6297.ecologica.registry.EcologicaBlocks;
 
@@ -20,7 +22,7 @@ import net.minecraft.world.phys.AABB;
 public class FenMossTests {
     private static final BlockPos PATCH = new BlockPos(3, 2, 3);
 
-    public static void seepFormsOneConcretionAndLeavesTheMoss(GameTestHelper helper) {
+    public static void seepFormsOneConcretionAndLeavesTheMoss(@NonNull GameTestHelper helper) {
         layPatch(helper);
         ServerLevel level = helper.getLevel();
         boolean formed = FenMossBlock.trySeep(level, helper.absolutePos(PATCH), RandomSource.create(1));
@@ -35,7 +37,7 @@ public class FenMossTests {
         helper.succeed();
     }
 
-    public static void seepDoesNothingBelowThePatchSize(GameTestHelper helper) {
+    public static void seepDoesNothingBelowThePatchSize(@NonNull GameTestHelper helper) {
         helper.setBlock(PATCH.below(), EcologicaBlocks.PEAT.get());
         helper.setBlock(PATCH, EcologicaBlocks.FEN_MOSS.get());
         helper.setBlock(PATCH.east().below(), EcologicaBlocks.PEAT.get());
@@ -48,7 +50,7 @@ public class FenMossTests {
         helper.succeed();
     }
 
-    public static void seepPausesWhenTheNeighborhoodIsFull(GameTestHelper helper) {
+    public static void seepPausesWhenTheNeighborhoodIsFull(@NonNull GameTestHelper helper) {
         layPatch(helper);
         // Three concretions already in the patch, none of them under the moss, so there is still sediment to convert.
         helper.setBlock(new BlockPos(1, 1, 1), EcologicaBlocks.BOG_IRON_ORE.get());
@@ -62,7 +64,7 @@ public class FenMossTests {
         helper.succeed();
     }
 
-    public static void strippingThePatchStopsTheSeep(GameTestHelper helper) {
+    public static void strippingThePatchStopsTheSeep(@NonNull GameTestHelper helper) {
         layPatch(helper);
         helper.setBlock(PATCH.east(), Blocks.AIR);
         helper.setBlock(PATCH.south(), Blocks.AIR);
@@ -75,7 +77,7 @@ public class FenMossTests {
         helper.succeed();
     }
 
-    public static void diggingTheSedimentReturnsTheMoss(GameTestHelper helper) {
+    public static void diggingTheSedimentReturnsTheMoss(@NonNull GameTestHelper helper) {
         helper.setBlock(PATCH.below(), Blocks.MUD);
         helper.setBlock(PATCH, EcologicaBlocks.FEN_MOSS.get());
         helper.setBlock(PATCH.below(), Blocks.STONE);
@@ -89,7 +91,7 @@ public class FenMossTests {
         helper.succeed();
     }
 
-    public static void spreadFollowsTheFenTag(GameTestHelper helper) {
+    public static void spreadFollowsTheFenTag(@NonNull GameTestHelper helper) {
         BlockPos neighbor = PATCH.east();
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
@@ -114,7 +116,7 @@ public class FenMossTests {
         helper.succeed();
     }
 
-    private static void layPatch(GameTestHelper helper) {
+    private static void layPatch(@NonNull GameTestHelper helper) {
         BlockPos[] floor = {PATCH, PATCH.east(), PATCH.south(), PATCH.east().south()};
         for (BlockPos moss : floor) {
             helper.setBlock(moss.below(), EcologicaBlocks.PEAT.get());
@@ -122,14 +124,14 @@ public class FenMossTests {
         }
     }
 
-    private static void assertMossStillThere(GameTestHelper helper) {
+    private static void assertMossStillThere(@NonNull GameTestHelper helper) {
         helper.assertBlockPresent(EcologicaBlocks.FEN_MOSS.get(), PATCH);
         helper.assertBlockPresent(EcologicaBlocks.FEN_MOSS.get(), PATCH.east());
         helper.assertBlockPresent(EcologicaBlocks.FEN_MOSS.get(), PATCH.south());
         helper.assertBlockPresent(EcologicaBlocks.FEN_MOSS.get(), PATCH.east().south());
     }
 
-    private static int countRelative(GameTestHelper helper, java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> test) {
+    private static int countRelative(@NonNull GameTestHelper helper, java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> test) {
         int found = 0;
         for (int x = 1; x <= 5; x++) {
             for (int z = 1; z <= 5; z++) {

@@ -2,6 +2,8 @@ package com.allen6297.ecologica.datagen;
 
 import java.util.Optional;
 
+import org.jspecify.annotations.NonNull;
+
 import com.allen6297.ecologica.Ecologica;
 import com.allen6297.ecologica.registry.EcologicaBlocks;
 import com.allen6297.ecologica.registry.EcologicaItems;
@@ -32,7 +34,7 @@ public class EcologicaModelProvider extends ModelProvider {
     }
 
     @Override
-    protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+    protected void registerModels(@NonNull BlockModelGenerators blockModels, @NonNull ItemModelGenerators itemModels) {
         blockModels.createTrivialCube(EcologicaBlocks.BOG_IRON_ORE.get());
         blockModels.createTrivialCube(EcologicaBlocks.PEAT.get());
         blockModels.createTrivialCube(EcologicaBlocks.DRIED_FEN_SOIL.get());

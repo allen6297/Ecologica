@@ -17,9 +17,9 @@ What is in the game:
 
 - **Tundra moss** follows gravel, sand, and dirt in the same biomes as sprouted lichen. It does not sit on intact stone. Where two or more moss stand on dirt, one can become an orange or yellow stunted shrub. The shrub only holds on dirt.
 
-- **Dwarf spruce** grows from a spruce sapling's second stage in snowy taiga (`ecologica:has_lichen_woodland`). The trunk is three dwarf spruce logs and a small crown of spruce leaves. An axe strips the log. Either form crafts into four spruce planks. One short tree also generates per chunk there.
+- **Dwarf spruce** grows from a spruce sapling's second stage in snowy taiga (`ecologica:has_lichen_woodland`). The trunk is three vanilla spruce logs and a small crown of spruce leaves. There is no custom dwarf log. One short tree also generates per chunk there.
 
-The pale woodland sky, pine, dwarf log walls and posts, the long breeding period after a death, and polar bears are not implemented yet. The muskox model is a plain quadruped placeholder. The shrubs and dwarf logs are flat placeholder textures.
+The pale woodland sky, pine, the long breeding period after a death, and polar bears are not implemented yet. The muskox model is a plain quadruped placeholder. The shrubs are flat cross textures.
 
 ## Requirements
 
@@ -34,7 +34,7 @@ The Gradle wrapper is included. The first run downloads Minecraft, NeoForge, and
 ./gradlew build
 ```
 
-Produces `build/libs/ecologica-0.8.0.jar`.
+Produces `build/libs/ecologica-0.8.1.jar`.
 
 ```bash
 ./gradlew runData

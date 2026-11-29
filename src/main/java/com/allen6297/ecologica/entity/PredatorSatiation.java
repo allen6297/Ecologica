@@ -1,5 +1,7 @@
 package com.allen6297.ecologica.entity;
 
+import org.jspecify.annotations.NonNull;
+
 import com.allen6297.ecologica.Ecologica;
 
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -30,7 +32,7 @@ public final class PredatorSatiation {
 
     private PredatorSatiation() {}
 
-    public static void onWolfJoin(EntityJoinLevelEvent event) {
+    public static void onWolfJoin(@NonNull EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Wolf wolf)) {
             return;
         }
@@ -39,14 +41,14 @@ public final class PredatorSatiation {
                 new NearestAttackableTargetGoal<>(wolf, Muskox.class, 10, true, false, (target, level) -> !isSated(wolf)));
     }
 
-    public static void onDeath(LivingDeathEvent event) {
+    public static void onDeath(@NonNull LivingDeathEvent event) {
         if (!(event.getSource().getEntity() instanceof Wolf wolf) || !(event.getEntity() instanceof Muskox)) {
             return;
         }
         markFed(wolf);
     }
 
-    public static void onRetarget(LivingChangeTargetEvent event) {
+    public static void onRetarget(@NonNull LivingChangeTargetEvent event) {
         if (!(event.getEntity() instanceof Wolf wolf) || !isSated(wolf)) {
             return;
         }
@@ -55,12 +57,12 @@ public final class PredatorSatiation {
         }
     }
 
-    public static void markFed(Wolf wolf) {
+    public static void markFed(@NonNull Wolf wolf) {
         wolf.setData(FED_UNTIL.get(), wolf.level().getGameTime() + FULL_TICKS);
         wolf.setTarget(null);
     }
 
-    public static boolean isSated(Wolf wolf) {
+    public static boolean isSated(@NonNull Wolf wolf) {
         return wolf.getData(FED_UNTIL.get()) > wolf.level().getGameTime();
     }
 }

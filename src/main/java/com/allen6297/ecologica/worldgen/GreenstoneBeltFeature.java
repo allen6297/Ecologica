@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A smooth-basalt disk is the greenstone belt. Banded iron sits in that disk, one raw iron
@@ -41,7 +42,7 @@ public record GreenstoneBeltFeature() implements Feature {
      * The heightmap may point at the ground or at the air and snow above it.
      * The belt only starts on stone or deepslate, which is what the column leaves behind.
      */
-    public static BlockPos findSurface(LevelAccessor level, BlockPos origin) {
+    public static @Nullable BlockPos findSurface(@NonNull LevelAccessor level, @NonNull BlockPos origin) {
         if (isHost(level.getBlockState(origin))) {
             return origin;
         }
@@ -52,7 +53,7 @@ public record GreenstoneBeltFeature() implements Feature {
         return null;
     }
 
-    public static void placeBelt(LevelAccessor level, BlockPos surface) {
+    public static void placeBelt(@NonNull LevelAccessor level, @NonNull BlockPos surface) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int dx = -RADIUS; dx <= RADIUS; dx++) {
             for (int dz = -RADIUS; dz <= RADIUS; dz++) {

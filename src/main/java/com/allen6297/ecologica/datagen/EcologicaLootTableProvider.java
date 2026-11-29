@@ -1,6 +1,8 @@
 package com.allen6297.ecologica.datagen;
 
 import java.util.List;
+
+import org.jspecify.annotations.NonNull;
 import java.util.Set;
 
 import com.allen6297.ecologica.registry.EcologicaBlocks;
@@ -22,7 +24,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public final class EcologicaLootTableProvider {
-    public static SingleRegistryBootstrap<LootTable> bootstrap() {
+    public static @NonNull SingleRegistryBootstrap<LootTable> bootstrap() {
         return new LootTableProvider(
                 Set.of(),
                 List.of(new LootTableProvider.SubProviderEntry(BlockLoot::new, LootContextParamSets.BLOCK)));

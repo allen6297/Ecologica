@@ -26,7 +26,7 @@ public final class EcologicaRecipeProvider extends RecipeProvider {
         super(recipeOutput, advancementOutput);
     }
 
-    public static MultiRegistryBootstrap bootstrap() {
+    public static @NonNull MultiRegistryBootstrap bootstrap() {
         return new MultiRegistryBootstrap() {
             @Override
             public @NonNull Set<ResourceKey<? extends Registry<?>>> requestedRegistries() {

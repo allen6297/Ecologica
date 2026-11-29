@@ -1,5 +1,6 @@
 package com.allen6297.ecologica;
 
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
 import com.allen6297.ecologica.datagen.EcologicaDataGenerators;
@@ -26,7 +27,7 @@ public class Ecologica {
     public static final String MOD_ID = "ecologica";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public Ecologica(IEventBus modEventBus, ModContainer modContainer) {
+    public Ecologica(@NonNull IEventBus modEventBus, @NonNull ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(GatherDataEvent.Client.class, EcologicaDataGenerators::gatherData);
         modEventBus.addListener(EcologicaGameTests::register);

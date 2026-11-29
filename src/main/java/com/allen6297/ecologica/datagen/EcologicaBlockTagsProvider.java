@@ -1,5 +1,7 @@
 package com.allen6297.ecologica.datagen;
 
+import org.jspecify.annotations.NonNull;
+
 import com.allen6297.ecologica.Ecologica;
 import com.allen6297.ecologica.registry.EcologicaBlocks;
 import com.allen6297.ecologica.tag.EcologicaTags;
@@ -20,7 +22,7 @@ public class EcologicaBlockTagsProvider extends BlockTagsProvider {
     }
 
     @Override
-    protected void addTags(HolderLookup.Provider provider) {
+    protected void addTags(HolderLookup.@NonNull Provider provider) {
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
                 key(EcologicaBlocks.BOG_IRON_ORE.get()),
                 key(EcologicaBlocks.PEAT.get()),

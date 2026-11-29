@@ -19,18 +19,18 @@ import org.jspecify.annotations.NonNull;
  * which is the last step of the lichen's weathering.
  */
 public class StuntedShrubBlock extends VegetationBlock {
-    public StuntedShrubBlock(BlockBehaviour.Properties properties) {
+    public StuntedShrubBlock(BlockBehaviour.@NonNull Properties properties) {
         super(properties);
     }
 
     @Override
-    protected boolean mayPlaceOn(BlockState state, net.minecraft.world.level.@NonNull BlockGetter level, @NonNull BlockPos pos) {
+    protected boolean mayPlaceOn(@NonNull BlockState state, net.minecraft.world.level.@NonNull BlockGetter level, @NonNull BlockPos pos) {
         return state.is(Blocks.DIRT);
     }
 
     @Override
     protected @NonNull BlockState updateShape(
-            BlockState state,
+            @NonNull BlockState state,
             @NonNull LevelReader level,
             @NonNull ScheduledTickAccess ticks,
             @NonNull BlockPos pos,

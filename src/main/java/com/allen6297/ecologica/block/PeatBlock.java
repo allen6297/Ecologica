@@ -19,7 +19,7 @@ public class PeatBlock extends Block {
     /** Four smelts. A plank is one and a half, coal is eight. */
     public static final int BURN_TIME = 800;
 
-    public PeatBlock(Properties properties) {
+    public PeatBlock(@NonNull Properties properties) {
         super(properties);
     }
 
@@ -31,7 +31,7 @@ public class PeatBlock extends Block {
     /**
      * @return true when this peat became dried fen soil
      */
-    public static boolean tryDry(ServerLevel level, BlockPos pos) {
+    public static boolean tryDry(@NonNull ServerLevel level, @NonNull BlockPos pos) {
         if (!level.getBlockState(pos).is(EcologicaBlocks.PEAT.get())) {
             return false;
         }
@@ -46,7 +46,7 @@ public class PeatBlock extends Block {
      * Moss keeps the peat wet. Water against the block does too. Vanilla mud is not dried by this;
      * only peat, the fen's own organic layer, can crust over.
      */
-    public static boolean isKeptWet(LevelReader level, BlockPos pos) {
+    public static boolean isKeptWet(@NonNull LevelReader level, @NonNull BlockPos pos) {
         if (level.getBlockState(pos.above()).is(EcologicaBlocks.FEN_MOSS.get())) {
             return true;
         }

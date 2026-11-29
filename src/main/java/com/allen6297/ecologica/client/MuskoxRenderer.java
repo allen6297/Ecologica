@@ -12,7 +12,7 @@ import org.jspecify.annotations.NonNull;
 public class MuskoxRenderer extends AgeableMobRenderer<Muskox, LivingEntityRenderState, MuskoxModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "textures/entity/muskox.png");
 
-    public MuskoxRenderer(EntityRendererProvider.Context context) {
+    public MuskoxRenderer(EntityRendererProvider.@NonNull Context context) {
         super(context, new MuskoxModel(context.bakeLayer(MuskoxModel.LAYER)), new MuskoxModel(context.bakeLayer(MuskoxModel.BABY_LAYER)), 0.6F);
     }
 
