@@ -10,7 +10,7 @@ What is in the game:
 - **Fen moss**, a living skin on that mud. A patch of four or more turns the mud under it into peat, and turns peat into bog iron, until three concretions are nearby. Strip the patch and the seep stops.
 - **Peat**, the fen's organic layer. Shovel it up and it burns in a furnace for 800 ticks, four items. Leave a placed peat block with no moss and no water against it and it becomes dried fen soil. Water against that crust turns it back into mud.
 - **Tundra ground** in snowy plains (the `ecologica:has_greenstone` tag). Soil and ordinary stone become deepslate up to the surface. Smooth basalt disks are the greenstone belts. Each belt has smooth basalt iron ore, one raw iron block, and a short vein of ore continuing down.
-- **Sprouted glow lichen**. Bone meal on glow lichen sprouts it. In sunlight it turns stone into gravel, gravel into sand, and sand into dirt, or it spreads ordinary glow lichen within eight blocks. Shears pause it. Mud is left alone. Smelting lichen gives phosphorus, which crafts into a glow ink sac.
+- **Sprouted glow lichen**. Bone meal on glow lichen sprouts it and keeps the faces it already had. In sunlight it turns the rock it holds into gravel, then sand, then dirt, and it spreads its own faces onto adjacent rock. Ordinary glow lichen in snowy plains (`ecologica:has_sprouted_lichen`) does the same on its own, slowly, about once a Minecraft day per block. Shears pause it. Mud is left alone. Smelting lichen gives phosphorus, which crafts into a glow ink sac.
 
 - **Muskox** spawn in herds of three to five in snowy plains (`ecologica:has_muskox`). They eat ordinary glow lichen and leave the sprouted kind. Adults walk back toward the herd, and when a wolf comes near a calf they take places in a ring around it. Shearing a muskox that has eaten, and that is not packed in with four other muskox, drops qiviut. A crowded group gives nothing. The body drops leather, not meat.
 - **Wolves** can hunt muskox. After a wolf kills one, it stops taking animal targets for two Minecraft days.
@@ -34,7 +34,7 @@ The Gradle wrapper is included. The first run downloads Minecraft, NeoForge, and
 ./gradlew build
 ```
 
-Produces `build/libs/ecologica-0.8.1.jar`.
+Produces `build/libs/ecologica-0.8.2.jar`.
 
 ```bash
 ./gradlew runData

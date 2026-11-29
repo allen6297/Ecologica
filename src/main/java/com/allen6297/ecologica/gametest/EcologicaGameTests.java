@@ -60,8 +60,10 @@ public final class EcologicaGameTests {
             registerFunction(output, "mud_does_not_weather", TundraTests::mudDoesNotWeather);
             registerFunction(output, "shears_halt_weathering", TundraTests::shearsHaltWeathering);
             registerFunction(output, "shade_halts_weathering", TundraTests::shadeHaltsWeathering);
-            registerFunction(output, "lichen_spreads_within_eight", TundraTests::lichenSpreadsWithinEight);
-            registerFunction(output, "lichen_does_not_spread_past_eight", TundraTests::lichenDoesNotSpreadPastEight);
+            registerFunction(output, "sprouted_spreads_onto_an_adjacent_face", TundraTests::sproutedSpreadsOntoAnAdjacentFace);
+            registerFunction(output, "sheared_lichen_does_not_spread", TundraTests::shearedLichenDoesNotSpread);
+            registerFunction(output, "glow_lichen_becomes_sprouted", TundraTests::glowLichenBecomesSproutedAndKeepsItsFaces);
+            registerFunction(output, "glow_lichen_stays_ordinary_in_the_wrong_place", TundraTests::glowLichenStaysOrdinaryOutsideTheBiomeOrTheSun);
             registerFunction(output, "bonemeal_sprouts_glow_lichen", TundraTests::bonemealSproutsGlowLichen);
             registerFunction(output, "grazes_unsprouted_lichen", MuskoxTests::grazesUnsproutedLichen);
             registerFunction(output, "does_not_eat_sprouted_lichen", MuskoxTests::doesNotEatSproutedLichen);
@@ -115,8 +117,10 @@ public final class EcologicaGameTests {
                 "mud_does_not_weather",
                 "shears_halt_weathering",
                 "shade_halts_weathering",
-                "lichen_spreads_within_eight",
-                "lichen_does_not_spread_past_eight",
+                "sprouted_spreads_onto_an_adjacent_face",
+                "sheared_lichen_does_not_spread",
+                "glow_lichen_becomes_sprouted",
+                "glow_lichen_stays_ordinary_in_the_wrong_place",
                 "bonemeal_sprouts_glow_lichen",
                 "grazes_unsprouted_lichen",
                 "does_not_eat_sprouted_lichen",

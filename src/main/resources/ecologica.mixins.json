@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
     "mixins": [
     "BuiltinTestFunctionsMixin",
+    "GlowLichenBlockMixin",
     "SaplingBlockMixin"
   ],
   "injectors": {
