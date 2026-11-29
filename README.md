@@ -19,7 +19,7 @@ What is in the game:
 
 - **Dwarf spruce** grows from a spruce sapling's second stage in snowy taiga (`ecologica:has_lichen_woodland`). The trunk is three vanilla spruce logs and a small crown of spruce leaves. There is no custom dwarf log. One short tree also generates per chunk there.
 
-The pale woodland sky, pine, the long breeding period after a death, and polar bears are not implemented yet. The muskox model is a plain quadruped placeholder. The shrubs are flat cross textures.
+The pale woodland sky, pine, the long breeding period after a death, and polar bears are not implemented yet. The muskox is still a plain quadruped with a placeholder texture. The orange and yellow shrubs use Klei Wright's shrub textures on the existing cross model.
 
 ## Requirements
 
@@ -72,10 +72,12 @@ The project follows the [NeoForge 26.3 ModDevGradle MDK](https://github.com/NeoF
 
 ## License
 
-No license has been chosen for Ecologica. Until the owner picks one, no permission is granted to use, copy, modify, or distribute this project beyond whatever the host already allows for viewing the repository.
-
-`mod_license` in `gradle.properties` is `All Rights Reserved` for that reason. It is a placeholder, not a license selection. After choosing a license at <https://choosealicense.com/>, replace this section and set `mod_license` to the short name so `neoforge.mods.toml` matches.
+Ecologica is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The full legal text is [`LICENSE`](LICENSE). You may share and adapt the mod for non-commercial use if you credit the authors and license your adaptations under the same terms. `mod_license` in `gradle.properties` is `CC BY-NC-SA 4.0`, and that value is written into `neoforge.mods.toml`.
 
 The unmodified MDK template is covered by the template license NeoForged ships with it (MIT, copyright NeoForged). That grant covers the template, not Ecologica as a whole.
 
-Textures and models from Klei Wright's [Tundra Game Drop Assets](https://www.planetminecraft.com/texture-pack/tundra-game-drop-assets/) are not included. They are published under the same license as Matcha Flavoured (CC BY-NC-SA 4.0). Whether that fits this project is an open decision; see the design doc before adding any of those files.
+## Art
+
+Some block textures and the sprouted-lichen model come from Klei Wright's [Tundra Game Drop Assets](https://www.planetminecraft.com/texture-pack/tundra-game-drop-assets/), linked from the video ["How can we make Minecraft feel alive? (It isn't structures)"](https://youtu.be/cBmt2FNP1Ug). The pack page states the license as CC BY-NC-SA 4.0, the same license as [Matcha Flavoured](https://modrinth.com/project/QI0EmgZ1), which Modrinth lists as CC-BY-NC-SA-4.0. The file-by-file list, including what was only renamed into this mod's namespace and what was left unused, is in [`CREDITS.md`](CREDITS.md).
+
+Still placeholders, because the pack has no matching file: bog iron ore, fen moss, peat, dried fen soil, raw bog iron, phosphorus, qiviut, and the muskox (texture and model). The pack's muskox is an OptiFine cow model, so it does not fit this mod's quadruped.
