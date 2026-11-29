@@ -1,5 +1,8 @@
 package com.allen6297.ecologica.block;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+
 import com.allen6297.ecologica.registry.EcologicaBlocks;
 import com.allen6297.ecologica.tag.EcologicaTags;
 
@@ -38,12 +41,12 @@ public class SproutedGlowLichenBlock extends CarpetBlock {
 
     private final boolean active;
 
-    public SproutedGlowLichenBlock(BlockBehaviour.Properties properties, boolean active) {
+    public SproutedGlowLichenBlock(BlockBehaviour.@NonNull Properties properties, boolean active) {
         super(properties);
         this.active = active;
     }
 
-    public static void onBonemeal(BonemealEvent event) {
+    public static void onBonemeal(@NonNull BonemealEvent event) {
         if (!event.getState().is(Blocks.GLOW_LICHEN) || !canSitOn(event.getLevel(), event.getPos())) {
             return;
         }
@@ -54,7 +57,7 @@ public class SproutedGlowLichenBlock extends CarpetBlock {
         }
     }
 
-    public static boolean canSitOn(LevelReader level, BlockPos pos) {
+    public static boolean canSitOn(@NonNull LevelReader level, @NonNull BlockPos pos) {
         return level.getBlockState(pos.below()).is(EcologicaTags.Blocks.LICHEN_SUPPORTS);
     }
 
@@ -62,7 +65,7 @@ public class SproutedGlowLichenBlock extends CarpetBlock {
      * The next block in the weathering chain, or null when this block is not eaten.
      * Mud is deliberately null: a fen's mud is not the lichen's substrate.
      */
-    public static Block weathered(BlockState state) {
+    public static @Nullable Block weathered(@NonNull BlockState state) {
         if (state.is(Blocks.STONE)
                 || state.is(Blocks.DEEPSLATE)
                 || state.is(Blocks.SMOOTH_BASALT)
@@ -82,7 +85,7 @@ public class SproutedGlowLichenBlock extends CarpetBlock {
         return null;
     }
 
-    public static boolean seesSun(LevelReader level, BlockPos pos) {
+    public static boolean seesSun(@NonNull LevelReader level, @NonNull BlockPos pos) {
         if (!(level.getBlockState(pos).getBlock() instanceof SproutedGlowLichenBlock lichen) || !lichen.active) {
             return false;
         }
@@ -97,7 +100,7 @@ public class SproutedGlowLichenBlock extends CarpetBlock {
         return true;
     }
 
-    public static boolean tryWeather(LevelAccessor level, BlockPos pos) {
+    public static boolean tryWeather(@NonNull LevelAccessor level, @NonNull BlockPos pos) {
         if (!(level.getBlockState(pos).getBlock() instanceof SproutedGlowLichenBlock lichen) || !lichen.active) {
             return false;
         }
@@ -110,7 +113,7 @@ public class SproutedGlowLichenBlock extends CarpetBlock {
         return true;
     }
 
-    public static boolean spreadToward(LevelAccessor level, BlockPos origin, BlockPos target) {
+    public static boolean spreadToward(@NonNull LevelAccessor level, @NonNull BlockPos origin, @NonNull BlockPos target) {
         int dx = target.getX() - origin.getX();
         int dy = target.getY() - origin.getY();
         int dz = target.getZ() - origin.getZ();
@@ -129,30 +132,30 @@ public class SproutedGlowLichenBlock extends CarpetBlock {
         return true;
     }
 
-    public static boolean trySpread(ServerLevel level, BlockPos origin, RandomSource random) {
+    public static boolean trySpread(@NonNull ServerLevel level, @NonNull BlockPos origin, @NonNull RandomSource random) {
         BlockPos target = origin.offset(random.nextInt(SPREAD_RANGE * 2 + 1) - SPREAD_RANGE, random.nextInt(5) - 2, random.nextInt(SPREAD_RANGE * 2 + 1) - SPREAD_RANGE);
         return spreadToward(level, origin, target);
     }
 
-    public static void shear(LevelAccessor level, BlockPos pos) {
+    public static void shear(@NonNull LevelAccessor level, @NonNull BlockPos pos) {
         level.setBlock(pos, EcologicaBlocks.SHEARED_GLOW_LICHEN.get().defaultBlockState(), 3);
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    protected boolean canSurvive(@NonNull BlockState state, @NonNull LevelReader level, @NonNull BlockPos pos) {
         return canSitOn(level, pos);
     }
 
     @Override
-    protected BlockState updateShape(
-            BlockState state,
-            LevelReader level,
-            ScheduledTickAccess ticks,
-            BlockPos pos,
-            Direction direction,
-            BlockPos neighborPos,
-            BlockState neighbor,
-            RandomSource random) {
+    protected @NonNull BlockState updateShape(
+            @NonNull BlockState state,
+            @NonNull LevelReader level,
+            @NonNull ScheduledTickAccess ticks,
+            @NonNull BlockPos pos,
+            @NonNull Direction direction,
+            @NonNull BlockPos neighborPos,
+            @NonNull BlockState neighbor,
+            @NonNull RandomSource random) {
         if (!state.canSurvive(level, pos)) {
             if (level instanceof Level concrete && !concrete.isClientSide()) {
                 Block.popResource(concrete, pos, new ItemStack(this));
@@ -163,7 +166,7 @@ public class SproutedGlowLichenBlock extends CarpetBlock {
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    protected void randomTick(@NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, @NonNull RandomSource random) {
         if (!seesSun(level, pos)) {
             return;
         }
@@ -176,8 +179,14 @@ public class SproutedGlowLichenBlock extends CarpetBlock {
     }
 
     @Override
-    protected InteractionResult useItemOn(
-            ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected @NonNull InteractionResult useItemOn(
+            @NonNull ItemStack stack,
+            @NonNull BlockState state,
+            @NonNull Level level,
+            @NonNull BlockPos pos,
+            @NonNull Player player,
+            @NonNull InteractionHand hand,
+            @NonNull BlockHitResult hit) {
         if (!this.active || !stack.is(Items.SHEARS)) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }

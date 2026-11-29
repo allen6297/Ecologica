@@ -1,5 +1,7 @@
 package com.allen6297.ecologica.registry;
 
+import org.jspecify.annotations.NonNull;
+
 import com.allen6297.ecologica.Ecologica;
 import com.allen6297.ecologica.entity.Muskox;
 
@@ -21,11 +23,11 @@ public final class EcologicaEntities {
             MobCategory.CREATURE,
             builder -> builder.sized(1.3F, 1.4F).clientTrackingRange(10));
 
-    public static void attributes(EntityAttributeCreationEvent event) {
+    public static void attributes(@NonNull EntityAttributeCreationEvent event) {
         event.put(MUSKOX.get(), Muskox.createAttributes().build());
     }
 
-    public static void spawnPlacements(RegisterSpawnPlacementsEvent event) {
+    public static void spawnPlacements(@NonNull RegisterSpawnPlacementsEvent event) {
         event.register(
                 MUSKOX.get(),
                 SpawnPlacementTypes.ON_GROUND,

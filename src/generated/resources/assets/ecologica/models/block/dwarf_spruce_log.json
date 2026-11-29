@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "ecologica:block/dwarf_spruce_log"
-  }
-}

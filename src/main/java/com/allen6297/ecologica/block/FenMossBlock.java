@@ -40,18 +40,18 @@ public class FenMossBlock extends CarpetBlock {
     /** One in this many random ticks attempts to precipitate bog iron into peat. */
     public static final int SEEP_ODDS = 10;
 
-    public FenMossBlock(BlockBehaviour.Properties properties) {
+    public FenMossBlock(BlockBehaviour.@NonNull Properties properties) {
         super(properties);
     }
 
     @Override
-    protected boolean canSurvive(@NonNull BlockState state, LevelReader level, BlockPos pos) {
+    protected boolean canSurvive(@NonNull BlockState state, @NonNull LevelReader level, @NonNull BlockPos pos) {
         return level.getBlockState(pos.below()).is(EcologicaTags.Blocks.FEN_MOSS_SUPPORTS);
     }
 
     @Override
-    protected BlockState updateShape(
-            BlockState state,
+    protected @NonNull BlockState updateShape(
+            @NonNull BlockState state,
             @NonNull LevelReader level,
             @NonNull ScheduledTickAccess ticks,
             @NonNull BlockPos pos,
@@ -85,7 +85,7 @@ public class FenMossBlock extends CarpetBlock {
         }
     }
 
-    public static boolean isInFen(LevelReader level, BlockPos pos) {
+    public static boolean isInFen(@NonNull LevelReader level, @NonNull BlockPos pos) {
         return level.getBiome(pos).is(EcologicaTags.Biomes.HAS_BOG_IRON);
     }
 
@@ -94,7 +94,7 @@ public class FenMossBlock extends CarpetBlock {
      *
      * @return true when a new moss block was placed
      */
-    public static boolean trySpread(ServerLevel level, BlockPos origin, RandomSource random) {
+    public static boolean trySpread(@NonNull ServerLevel level, @NonNull BlockPos origin, @NonNull RandomSource random) {
         BlockPos target = origin.offset(random.nextInt(3) - 1, random.nextInt(3) - 1, random.nextInt(3) - 1);
         if (target.equals(origin) || !level.isEmptyBlock(target)) {
             return false;
@@ -115,7 +115,7 @@ public class FenMossBlock extends CarpetBlock {
      *
      * @return true when a sediment block became peat
      */
-    public static boolean tryAccumulate(ServerLevel level, BlockPos origin, RandomSource random) {
+    public static boolean tryAccumulate(@NonNull ServerLevel level, @NonNull BlockPos origin, @NonNull RandomSource random) {
         if (count(level, origin, state -> state.is(EcologicaBlocks.FEN_MOSS.get())) < MIN_PATCH) {
             return false;
         }
@@ -136,7 +136,7 @@ public class FenMossBlock extends CarpetBlock {
      *
      * @return true when a peat block became bog iron
      */
-    public static boolean trySeep(ServerLevel level, BlockPos origin, RandomSource random) {
+    public static boolean trySeep(@NonNull ServerLevel level, @NonNull BlockPos origin, @NonNull RandomSource random) {
         if (count(level, origin, state -> state.is(EcologicaBlocks.FEN_MOSS.get())) < MIN_PATCH) {
             return false;
         }

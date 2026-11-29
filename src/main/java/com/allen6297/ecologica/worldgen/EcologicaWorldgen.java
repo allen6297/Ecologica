@@ -2,6 +2,8 @@ package com.allen6297.ecologica.worldgen;
 
 import java.util.List;
 
+import org.jspecify.annotations.NonNull;
+
 import com.allen6297.ecologica.Ecologica;
 import com.allen6297.ecologica.registry.EcologicaBlocks;
 import com.allen6297.ecologica.tag.EcologicaTags;
@@ -89,7 +91,7 @@ public final class EcologicaWorldgen {
     public static final ResourceKey<Feature> DWARF_SPRUCE = feature("dwarf_spruce");
     public static final ResourceKey<PlacedFeature> DWARF_SPRUCE_PLACED = placed("dwarf_spruce");
 
-    public static void bootstrapFeatures(BootstrapContext<Feature> context) {
+    public static void bootstrapFeatures(@NonNull BootstrapContext<Feature> context) {
         RuleTest wetlandSediment = new TagMatchTest(EcologicaTags.Blocks.BOG_IRON_REPLACEABLES);
         context.register(
                 BOG_IRON_ORE,
@@ -116,7 +118,7 @@ public final class EcologicaWorldgen {
         context.register(DWARF_SPRUCE, new DwarfSpruceFeature());
     }
 
-    public static void bootstrapPlaced(BootstrapContext<PlacedFeature> context) {
+    public static void bootstrapPlaced(@NonNull BootstrapContext<PlacedFeature> context) {
         HolderGetter<Feature> features = context.lookup(Registries.FEATURE);
         context.register(
                 BOG_IRON_ORE_PLACED,

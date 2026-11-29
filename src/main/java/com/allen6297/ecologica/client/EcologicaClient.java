@@ -1,5 +1,7 @@
 package com.allen6297.ecologica.client;
 
+import org.jspecify.annotations.NonNull;
+
 import com.allen6297.ecologica.Ecologica;
 import com.allen6297.ecologica.registry.EcologicaEntities;
 
@@ -13,13 +15,13 @@ public final class EcologicaClient {
     private EcologicaClient() {}
 
     @SubscribeEvent
-    public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+    public static void layers(EntityRenderersEvent.@NonNull RegisterLayerDefinitions event) {
         event.registerLayerDefinition(MuskoxModel.LAYER, MuskoxModel::createBodyLayer);
         event.registerLayerDefinition(MuskoxModel.BABY_LAYER, MuskoxModel::createBodyLayer);
     }
 
     @SubscribeEvent
-    public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+    public static void renderers(EntityRenderersEvent.@NonNull RegisterRenderers event) {
         event.registerEntityRenderer(EcologicaEntities.MUSKOX.get(), MuskoxRenderer::new);
     }
 }

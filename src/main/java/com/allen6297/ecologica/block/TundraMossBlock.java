@@ -29,19 +29,19 @@ public class TundraMossBlock extends CarpetBlock {
     /** Moss in the 3×3, including this one, before dirt can grow a shrub. */
     public static final int MIN_PATCH = 2;
 
-    public TundraMossBlock(BlockBehaviour.Properties properties) {
+    public TundraMossBlock(BlockBehaviour.@NonNull Properties properties) {
         super(properties);
     }
 
-    public static boolean isInvited(LevelReader level, BlockPos pos) {
+    public static boolean isInvited(@NonNull LevelReader level, @NonNull BlockPos pos) {
         return level.getBiome(pos).is(EcologicaTags.Biomes.HAS_SPROUTED_LICHEN);
     }
 
-    public static boolean canSitOn(LevelReader level, BlockPos pos) {
+    public static boolean canSitOn(@NonNull LevelReader level, @NonNull BlockPos pos) {
         return level.getBlockState(pos.below()).is(EcologicaTags.Blocks.TUNDRA_MOSS_SUPPORTS);
     }
 
-    public static boolean trySpread(LevelAccessor level, BlockPos origin, BlockPos target) {
+    public static boolean trySpread(@NonNull LevelAccessor level, @NonNull BlockPos origin, @NonNull BlockPos target) {
         if (!isInvited(level, origin)) {
             return false;
         }
@@ -57,7 +57,7 @@ public class TundraMossBlock extends CarpetBlock {
         return true;
     }
 
-    public static int mossNearby(LevelReader level, BlockPos pos) {
+    public static int mossNearby(@NonNull LevelReader level, @NonNull BlockPos pos) {
         int found = 0;
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
@@ -70,13 +70,13 @@ public class TundraMossBlock extends CarpetBlock {
     }
 
     /** Dirt, and a second moss nearby. Gravel and sand are still too young for a shrub. */
-    public static boolean readyForShrub(LevelReader level, BlockPos pos) {
+    public static boolean readyForShrub(@NonNull LevelReader level, @NonNull BlockPos pos) {
         return level.getBlockState(pos).is(EcologicaBlocks.TUNDRA_MOSS.get())
                 && level.getBlockState(pos.below()).is(Blocks.DIRT)
                 && mossNearby(level, pos) >= MIN_PATCH;
     }
 
-    public static boolean tryBecomeShrub(LevelAccessor level, BlockPos pos, RandomSource random) {
+    public static boolean tryBecomeShrub(@NonNull LevelAccessor level, @NonNull BlockPos pos, @NonNull RandomSource random) {
         if (!isInvited(level, pos) || !readyForShrub(level, pos)) {
             return false;
         }
@@ -94,7 +94,7 @@ public class TundraMossBlock extends CarpetBlock {
 
     @Override
     protected @NonNull BlockState updateShape(
-            BlockState state,
+            @NonNull BlockState state,
             @NonNull LevelReader level,
             @NonNull ScheduledTickAccess ticks,
             @NonNull BlockPos pos,

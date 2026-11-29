@@ -1,6 +1,7 @@
 package com.allen6297.ecologica.block;
 
-import com.allen6297.ecologica.registry.EcologicaBlocks;
+import org.jspecify.annotations.NonNull;
+
 import com.allen6297.ecologica.tag.EcologicaTags;
 
 import net.minecraft.core.BlockPos;
@@ -12,7 +13,7 @@ import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * A spruce sapling that grows inside the lichen woodland becomes a short tree of dwarf logs.
+ * A spruce sapling that grows inside the lichen woodland becomes a short tree of vanilla spruce logs.
  * The second growth stage is the one that would have placed a full spruce.
  */
 public final class DwarfSpruce {
@@ -20,14 +21,14 @@ public final class DwarfSpruce {
 
     private DwarfSpruce() {}
 
-    public static boolean isWoodland(LevelReader level, BlockPos pos) {
+    public static boolean isWoodland(@NonNull LevelReader level, @NonNull BlockPos pos) {
         return level.getBiome(pos).is(EcologicaTags.Biomes.HAS_LICHEN_WOODLAND);
     }
 
     /**
      * @return true when this growth should not also run the vanilla tree
      */
-    public static boolean tryReplaceGrowth(ServerLevel level, BlockPos pos, BlockState state) {
+    public static boolean tryReplaceGrowth(@NonNull ServerLevel level, @NonNull BlockPos pos, @NonNull BlockState state) {
         if (!state.is(Blocks.SPRUCE_SAPLING) || state.getValue(SaplingBlock.STAGE) == 0 || !isWoodland(level, pos)) {
             return false;
         }
@@ -35,7 +36,7 @@ public final class DwarfSpruce {
         return true;
     }
 
-    public static void place(LevelAccessor level, BlockPos origin) {
+    public static void place(@NonNull LevelAccessor level, @NonNull BlockPos origin) {
         for (int y = 0; y < TRUNK_HEIGHT; y++) {
             BlockPos trunk = origin.above(y);
             BlockState there = level.getBlockState(trunk);

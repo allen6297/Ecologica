@@ -28,7 +28,7 @@ public record TundraColumnFeature() implements Feature {
     }
 
     @Override
-    public boolean place(WorldGenLevel level, @NonNull ChunkGenerator chunkGenerator, @NonNull RandomSource random, BlockPos origin) {
+    public boolean place(@NonNull WorldGenLevel level, @NonNull ChunkGenerator chunkGenerator, @NonNull RandomSource random, @NonNull BlockPos origin) {
         ChunkPos chunk = new ChunkPos(origin.getX() >> 4, origin.getZ() >> 4);
         int fromY = level.getMinY() + 1;
         boolean any = false;
@@ -46,7 +46,7 @@ public record TundraColumnFeature() implements Feature {
     /**
      * @return whether any block in the inclusive range changed
      */
-    public static boolean rewrite(LevelAccessor level, BlockPos column, int fromY, int toY) {
+    public static boolean rewrite(@NonNull LevelAccessor level, @NonNull BlockPos column, int fromY, int toY) {
         boolean any = false;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int y = fromY; y <= toY; y++) {

@@ -17,12 +17,12 @@ public record DwarfSpruceFeature() implements Feature {
     public static final MapCodec<DwarfSpruceFeature> CODEC = MapCodec.unit(DwarfSpruceFeature::new);
 
     @Override
-    public MapCodec<DwarfSpruceFeature> codec() {
+    public @NonNull MapCodec<DwarfSpruceFeature> codec() {
         return CODEC;
     }
 
     @Override
-    public boolean place(WorldGenLevel level, @NonNull ChunkGenerator chunkGenerator, @NonNull RandomSource random, @NonNull BlockPos origin) {
+    public boolean place(@NonNull WorldGenLevel level, @NonNull ChunkGenerator chunkGenerator, @NonNull RandomSource random, @NonNull BlockPos origin) {
         BlockPos ground = origin;
         if (!level.getBlockState(origin).isFaceSturdy(level, origin, Direction.UP)) {
             ground = origin.below();

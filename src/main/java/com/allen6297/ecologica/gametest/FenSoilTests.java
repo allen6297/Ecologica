@@ -1,5 +1,7 @@
 package com.allen6297.ecologica.gametest;
 
+import org.jspecify.annotations.NonNull;
+
 import com.allen6297.ecologica.block.DriedFenSoilBlock;
 import com.allen6297.ecologica.block.FenMossBlock;
 import com.allen6297.ecologica.block.PeatBlock;
@@ -23,7 +25,7 @@ import com.allen6297.ecologica.worldgen.EcologicaFuels;
 public class FenSoilTests {
     private static final BlockPos PATCH = new BlockPos(3, 2, 3);
 
-    public static void livingPatchTurnsMudIntoPeat(GameTestHelper helper) {
+    public static void livingPatchTurnsMudIntoPeat(@NonNull GameTestHelper helper) {
         layOn(helper, Blocks.MUD);
         boolean formed = FenMossBlock.tryAccumulate(helper.getLevel(), helper.absolutePos(PATCH), RandomSource.create(7));
         if (!formed) {
@@ -37,7 +39,7 @@ public class FenSoilTests {
         helper.succeed();
     }
 
-    public static void mudDoesNotBecomeBogIronDirectly(GameTestHelper helper) {
+    public static void mudDoesNotBecomeBogIronDirectly(@NonNull GameTestHelper helper) {
         layOn(helper, Blocks.MUD);
         boolean formed = FenMossBlock.trySeep(helper.getLevel(), helper.absolutePos(PATCH), RandomSource.create(8));
         if (formed) {
@@ -47,7 +49,7 @@ public class FenSoilTests {
         helper.succeed();
     }
 
-    public static void smallPatchDoesNotAccumulate(GameTestHelper helper) {
+    public static void smallPatchDoesNotAccumulate(@NonNull GameTestHelper helper) {
         helper.setBlock(PATCH.below(), Blocks.MUD);
         helper.setBlock(PATCH, EcologicaBlocks.FEN_MOSS.get());
         boolean formed = FenMossBlock.tryAccumulate(helper.getLevel(), helper.absolutePos(PATCH), RandomSource.create(9));
@@ -58,7 +60,7 @@ public class FenSoilTests {
         helper.succeed();
     }
 
-    public static void exposedPeatDries(GameTestHelper helper) {
+    public static void exposedPeatDries(@NonNull GameTestHelper helper) {
         BlockPos peat = new BlockPos(3, 1, 3);
         helper.setBlock(peat, EcologicaBlocks.PEAT.get());
         if (!PeatBlock.tryDry(helper.getLevel(), helper.absolutePos(peat))) {
@@ -68,7 +70,7 @@ public class FenSoilTests {
         helper.succeed();
     }
 
-    public static void mossKeepsPeatFromDrying(GameTestHelper helper) {
+    public static void mossKeepsPeatFromDrying(@NonNull GameTestHelper helper) {
         BlockPos peat = PATCH.below();
         helper.setBlock(peat, EcologicaBlocks.PEAT.get());
         helper.setBlock(PATCH, EcologicaBlocks.FEN_MOSS.get());
@@ -80,7 +82,7 @@ public class FenSoilTests {
         helper.succeed();
     }
 
-    public static void waterKeepsPeatFromDrying(GameTestHelper helper) {
+    public static void waterKeepsPeatFromDrying(@NonNull GameTestHelper helper) {
         BlockPos peat = new BlockPos(3, 1, 3);
         helper.setBlock(peat, EcologicaBlocks.PEAT.get());
         helper.setBlock(peat.east(), Blocks.WATER);
@@ -91,7 +93,7 @@ public class FenSoilTests {
         helper.succeed();
     }
 
-    public static void waterTurnsDriedSoilBackIntoMud(GameTestHelper helper) {
+    public static void waterTurnsDriedSoilBackIntoMud(@NonNull GameTestHelper helper) {
         BlockPos soil = new BlockPos(3, 1, 3);
         helper.setBlock(soil, EcologicaBlocks.DRIED_FEN_SOIL.get());
         if (DriedFenSoilBlock.tryRewet(helper.getLevel(), helper.absolutePos(soil))) {
@@ -105,7 +107,7 @@ public class FenSoilTests {
         helper.succeed();
     }
 
-    public static void mossPopsOffDriedSoil(GameTestHelper helper) {
+    public static void mossPopsOffDriedSoil(@NonNull GameTestHelper helper) {
         BlockPos soil = PATCH.below();
         helper.setBlock(soil, EcologicaBlocks.PEAT.get());
         helper.setBlock(PATCH, EcologicaBlocks.FEN_MOSS.get());
@@ -114,7 +116,7 @@ public class FenSoilTests {
         helper.succeed();
     }
 
-    public static void peatBurnsLongerThanAPlankAndShorterThanCoal(GameTestHelper helper) {
+    public static void peatBurnsLongerThanAPlankAndShorterThanCoal(@NonNull GameTestHelper helper) {
         ItemStack peat = new ItemStack(EcologicaBlocks.PEAT.get());
         if (!peat.has(DataComponents.COOKING_FUEL)) {
             helper.fail("peat should carry a cooking fuel component");
@@ -132,7 +134,7 @@ public class FenSoilTests {
         helper.succeed();
     }
 
-    private static void layOn(GameTestHelper helper, net.minecraft.world.level.block.Block floor) {
+    private static void layOn(@NonNull GameTestHelper helper, net.minecraft.world.level.block.Block floor) {
         BlockPos[] mosses = {PATCH, PATCH.east(), PATCH.south(), PATCH.east().south()};
         for (BlockPos moss : mosses) {
             helper.setBlock(moss.below(), floor);
@@ -140,7 +142,7 @@ public class FenSoilTests {
         }
     }
 
-    private static int countFloor(GameTestHelper helper, java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> test) {
+    private static int countFloor(@NonNull GameTestHelper helper, java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> test) {
         int found = 0;
         for (int x = 1; x <= 5; x++) {
             for (int z = 1; z <= 5; z++) {

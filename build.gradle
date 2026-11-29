@@ -114,6 +114,9 @@ configurations {
 }
 
 dependencies {
+    // Explicit so nullness annotations are not only a transitive Minecraft dependency.
+    compileOnly 'org.jspecify:jspecify:1.0.1'
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"

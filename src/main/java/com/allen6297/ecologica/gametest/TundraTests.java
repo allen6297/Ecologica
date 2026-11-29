@@ -1,5 +1,7 @@
 package com.allen6297.ecologica.gametest;
 
+import org.jspecify.annotations.NonNull;
+
 import com.allen6297.ecologica.block.SproutedGlowLichenBlock;
 import com.allen6297.ecologica.registry.EcologicaBlocks;
 import com.allen6297.ecologica.worldgen.GreenstoneBeltFeature;
@@ -13,7 +15,7 @@ import net.minecraft.world.level.block.Blocks;
  * The tundra column, the greenstone belt, and the lichen that eats the rock.
  */
 public class TundraTests {
-    public static void columnTurnsSoilAndStoneIntoDeepslate(GameTestHelper helper) {
+    public static void columnTurnsSoilAndStoneIntoDeepslate(@NonNull GameTestHelper helper) {
         BlockPos grass = new BlockPos(1, 1, 1);
         helper.setBlock(grass, Blocks.GRASS_BLOCK);
         helper.setBlock(grass.above(), Blocks.DIRT);
@@ -26,7 +28,7 @@ public class TundraTests {
         helper.succeed();
     }
 
-    public static void columnLeavesWaterAndWood(GameTestHelper helper) {
+    public static void columnLeavesWaterAndWood(@NonNull GameTestHelper helper) {
         BlockPos water = new BlockPos(2, 1, 1);
         helper.setBlock(water, Blocks.WATER);
         helper.setBlock(water.above(), Blocks.OAK_LOG);
@@ -37,7 +39,7 @@ public class TundraTests {
         helper.succeed();
     }
 
-    public static void beltSetsGreenstoneOreAndAVein(GameTestHelper helper) {
+    public static void beltSetsGreenstoneOreAndAVein(@NonNull GameTestHelper helper) {
         for (int x = 0; x <= 6; x++) {
             for (int z = 0; z <= 6; z++) {
                 helper.setBlock(new BlockPos(x, 1, z), Blocks.DEEPSLATE);
@@ -53,7 +55,7 @@ public class TundraTests {
         helper.succeed();
     }
 
-    public static void stoneWeathersToGravel(GameTestHelper helper) {
+    public static void stoneWeathersToGravel(@NonNull GameTestHelper helper) {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.STONE);
         helper.setBlock(lichen, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
@@ -64,7 +66,7 @@ public class TundraTests {
         helper.succeed();
     }
 
-    public static void gravelWeathersToSand(GameTestHelper helper) {
+    public static void gravelWeathersToSand(@NonNull GameTestHelper helper) {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.GRAVEL);
         helper.setBlock(lichen, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
@@ -73,7 +75,7 @@ public class TundraTests {
         helper.succeed();
     }
 
-    public static void sandWeathersToSoil(GameTestHelper helper) {
+    public static void sandWeathersToSoil(@NonNull GameTestHelper helper) {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.SAND);
         helper.setBlock(lichen, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
@@ -82,7 +84,7 @@ public class TundraTests {
         helper.succeed();
     }
 
-    public static void mudDoesNotWeather(GameTestHelper helper) {
+    public static void mudDoesNotWeather(@NonNull GameTestHelper helper) {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.MUD);
         helper.setBlock(lichen, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
@@ -93,7 +95,7 @@ public class TundraTests {
         helper.succeed();
     }
 
-    public static void shearsHaltWeathering(GameTestHelper helper) {
+    public static void shearsHaltWeathering(@NonNull GameTestHelper helper) {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.STONE);
         helper.setBlock(lichen, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
@@ -106,7 +108,7 @@ public class TundraTests {
         helper.succeed();
     }
 
-    public static void shadeHaltsWeathering(GameTestHelper helper) {
+    public static void shadeHaltsWeathering(@NonNull GameTestHelper helper) {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.STONE);
         helper.setBlock(lichen, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
@@ -121,7 +123,7 @@ public class TundraTests {
         helper.succeed();
     }
 
-    public static void lichenSpreadsWithinEight(GameTestHelper helper) {
+    public static void lichenSpreadsWithinEight(@NonNull GameTestHelper helper) {
         BlockPos origin = new BlockPos(1, 2, 1);
         BlockPos target = new BlockPos(1, 2, 4);
         helper.setBlock(origin.below(), Blocks.DEEPSLATE);
@@ -135,7 +137,7 @@ public class TundraTests {
         helper.succeed();
     }
 
-    public static void lichenDoesNotSpreadPastEight(GameTestHelper helper) {
+    public static void lichenDoesNotSpreadPastEight(@NonNull GameTestHelper helper) {
         BlockPos origin = helper.absolutePos(new BlockPos(1, 2, 1));
         BlockPos target = origin.offset(0, 0, SproutedGlowLichenBlock.SPREAD_RANGE + 1);
         if (SproutedGlowLichenBlock.spreadToward(helper.getLevel(), origin, target)) {
@@ -144,7 +146,7 @@ public class TundraTests {
         helper.succeed();
     }
 
-    public static void bonemealSproutsGlowLichen(GameTestHelper helper) {
+    public static void bonemealSproutsGlowLichen(@NonNull GameTestHelper helper) {
         BlockPos lichen = new BlockPos(3, 2, 3);
         helper.setBlock(lichen.below(), Blocks.STONE);
         helper.setBlock(lichen, Blocks.GLOW_LICHEN);

@@ -1,6 +1,8 @@
 package com.allen6297.ecologica.gametest;
 
 import java.util.List;
+
+import org.jspecify.annotations.NonNull;
 import java.util.function.Consumer;
 
 import com.allen6297.ecologica.Ecologica;
@@ -79,11 +81,11 @@ public final class EcologicaGameTests {
             registerFunction(output, "dwarf_spruce_is_a_short_trunk", DwarfSpruceTests::placeBuildsAShortTrunk);
             registerFunction(output, "spruce_growth_follows_the_woodland_tag", DwarfSpruceTests::growthFollowsTheWoodlandTag);
             registerFunction(output, "first_sapling_stage_stays_a_sapling", DwarfSpruceTests::firstStageDoesNotSkipTheSapling);
-            registerFunction(output, "axe_strips_dwarf_spruce", DwarfSpruceTests::axeStripsTheLog);
+            registerFunction(output, "trunk_is_exactly_three_spruce_logs", DwarfSpruceTests::trunkIsExactlyThreeVanillaSpruceLogs);
         });
     }
 
-    public static void register(RegisterGameTestsEvent event) {
+    public static void register(@NonNull RegisterGameTestsEvent event) {
         Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(
                 Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "default"),
                 new TestEnvironmentDefinition.AllOf(List.of()));
@@ -134,7 +136,7 @@ public final class EcologicaGameTests {
                 "dwarf_spruce_is_a_short_trunk",
                 "spruce_growth_follows_the_woodland_tag",
                 "first_sapling_stage_stays_a_sapling",
-                "axe_strips_dwarf_spruce")) {
+                "trunk_is_exactly_three_spruce_logs")) {
             Identifier id = Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, name);
             event.registerTest(id, new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, id), data));
         }

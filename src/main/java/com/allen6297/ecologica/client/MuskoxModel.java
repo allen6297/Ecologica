@@ -1,5 +1,7 @@
 package com.allen6297.ecologica.client;
 
+import org.jspecify.annotations.NonNull;
+
 import com.allen6297.ecologica.Ecologica;
 
 import net.minecraft.client.model.QuadrupedModel;
@@ -17,11 +19,11 @@ public class MuskoxModel extends QuadrupedModel<LivingEntityRenderState> {
     public static final ModelLayerLocation BABY_LAYER = new ModelLayerLocation(
             Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "muskox"), "baby");
 
-    public MuskoxModel(ModelPart root) {
+    public MuskoxModel(@NonNull ModelPart root) {
         super(root);
     }
 
-    public static LayerDefinition createBodyLayer() {
+    public static @NonNull LayerDefinition createBodyLayer() {
         return LayerDefinition.create(QuadrupedModel.createBodyMesh(12, false, true, CubeDeformation.NONE), 64, 32);
     }
 }

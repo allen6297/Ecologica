@@ -1,5 +1,7 @@
 package com.allen6297.ecologica.worldgen;
 
+import org.jspecify.annotations.NonNull;
+
 import com.allen6297.ecologica.Ecologica;
 import com.allen6297.ecologica.block.PeatBlock;
 
@@ -15,7 +17,7 @@ public final class EcologicaFuels {
             Registries.CONTEXT_INT_PROVIDER,
             Identifier.fromNamespaceAndPath(Ecologica.MOD_ID, "peat_burn_time"));
 
-    public static void bootstrap(BootstrapContext<ContextIntProvider> context) {
+    public static void bootstrap(@NonNull BootstrapContext<ContextIntProvider> context) {
         context.register(PEAT_BURN_TIME, new ConstantValue(PeatBlock.BURN_TIME));
     }
 

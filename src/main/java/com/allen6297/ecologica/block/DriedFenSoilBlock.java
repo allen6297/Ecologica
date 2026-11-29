@@ -17,7 +17,7 @@ import org.jspecify.annotations.NonNull;
  * becomes mud again, which a fen moss patch can turn back into peat.
  */
 public class DriedFenSoilBlock extends Block {
-    public DriedFenSoilBlock(Properties properties) {
+    public DriedFenSoilBlock(@NonNull Properties properties) {
         super(properties);
     }
 
@@ -29,7 +29,7 @@ public class DriedFenSoilBlock extends Block {
     /**
      * @return true when this crust became mud
      */
-    public static boolean tryRewet(ServerLevel level, BlockPos pos) {
+    public static boolean tryRewet(@NonNull ServerLevel level, @NonNull BlockPos pos) {
         if (!level.getBlockState(pos).is(EcologicaBlocks.DRIED_FEN_SOIL.get())) {
             return false;
         }
@@ -40,7 +40,7 @@ public class DriedFenSoilBlock extends Block {
         return true;
     }
 
-    public static boolean touchesWater(LevelReader level, BlockPos pos) {
+    public static boolean touchesWater(@NonNull LevelReader level, @NonNull BlockPos pos) {
         if (!level.getFluidState(pos.above()).isEmpty()) {
             return true;
         }

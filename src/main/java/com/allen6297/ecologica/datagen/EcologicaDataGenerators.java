@@ -1,5 +1,7 @@
 package com.allen6297.ecologica.datagen;
 
+import org.jspecify.annotations.NonNull;
+
 import com.allen6297.ecologica.worldgen.EcologicaFuels;
 import com.allen6297.ecologica.worldgen.EcologicaWorldgen;
 
@@ -8,7 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public final class EcologicaDataGenerators {
-    public static void gatherData(GatherDataEvent.Client event) {
+    public static void gatherData(GatherDataEvent.@NonNull Client event) {
         var pack = event.getDefaultPackGenerator();
         pack.createWorldRegistryObjects(new RegistrySetBuilder()
                 .add(Registries.FEATURE, EcologicaWorldgen::bootstrapFeatures)

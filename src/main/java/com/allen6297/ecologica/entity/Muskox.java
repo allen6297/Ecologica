@@ -3,6 +3,7 @@ package com.allen6297.ecologica.entity;
 import java.util.EnumSet;
 import java.util.Optional;
 
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.allen6297.ecologica.registry.EcologicaEntities;
@@ -49,7 +50,7 @@ import net.minecraft.world.phys.Vec3;
 public class Muskox extends Animal {
     private static final EntityDataAccessor<Boolean> DATA_FED = SynchedEntityData.defineId(Muskox.class, EntityDataSerializers.BOOLEAN);
 
-    public Muskox(EntityType<? extends Muskox> type, Level level) {
+    public Muskox(@NonNull EntityType<? extends Muskox> type, @NonNull Level level) {
         super(type, level);
     }
 
@@ -58,7 +59,11 @@ public class Muskox extends Animal {
      * on snow sitting on it, and on ordinary animal ground so a pack's tundra still works.
      */
     public static boolean checkSpawnRules(
-            EntityType<Muskox> type, ServerLevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
+            @NonNull EntityType<Muskox> type,
+            @NonNull ServerLevelAccessor level,
+            @NonNull EntitySpawnReason reason,
+            @NonNull BlockPos pos,
+            @NonNull RandomSource random) {
         var below = level.getBlockState(pos.below());
         boolean ground = below.is(BlockTags.ANIMALS_SPAWNABLE_ON)
                 || below.is(Blocks.DEEPSLATE)
@@ -68,7 +73,7 @@ public class Muskox extends Animal {
         return ground && bright;
     }
 
-    public static AttributeSupplier.Builder createAttributes() {
+    public static AttributeSupplier.@NonNull Builder createAttributes() {
         return Animal.createAnimalAttributes()
                 .add(Attributes.MAX_HEALTH, 20.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.18)
@@ -84,19 +89,19 @@ public class Muskox extends Animal {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+    protected void defineSynchedData(SynchedEntityData.@NonNull Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_FED, false);
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
+    protected void addAdditionalSaveData(@NonNull ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putBoolean("Fed", this.isFed());
     }
 
     @Override
-    protected void readAdditionalSaveData(ValueInput input) {
+    protected void readAdditionalSaveData(@NonNull ValueInput input) {
         super.readAdditionalSaveData(input);
         this.setFed(input.getBooleanOr("Fed", false));
     }
@@ -113,17 +118,17 @@ public class Muskox extends Animal {
     }
 
     @Override
-    public boolean isFood(ItemStack stack) {
+    public boolean isFood(@NonNull ItemStack stack) {
         return false;
     }
 
     @Override
-    public @Nullable Muskox getBreedOffspring(ServerLevel level, AgeableMob partner) {
+    public @Nullable Muskox getBreedOffspring(@NonNull ServerLevel level, @NonNull AgeableMob partner) {
         return EcologicaEntities.MUSKOX.get().create(level, EntitySpawnReason.BREEDING);
     }
 
     @Override
-    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+    public @NonNull InteractionResult mobInteract(@NonNull Player player, @NonNull InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (stack.is(Items.SHEARS)) {
             ItemStack drop = MuskoxHerd.qiviutDrop(this);
@@ -141,7 +146,7 @@ public class Muskox extends Animal {
     }
 
     @Override
-    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean killedByPlayer) {
+    protected void dropCustomDeathLoot(@NonNull ServerLevel level, @NonNull DamageSource source, boolean killedByPlayer) {
         super.dropCustomDeathLoot(level, source, killedByPlayer);
         ItemStack qiviut = MuskoxHerd.qiviutDrop(this);
         if (!qiviut.isEmpty()) {
@@ -150,17 +155,17 @@ public class Muskox extends Animal {
     }
 
     @Override
-    protected SoundEvent getAmbientSound() {
+    protected @NonNull SoundEvent getAmbientSound() {
         return SoundEvents.GOAT_AMBIENT;
     }
 
     @Override
-    protected SoundEvent getHurtSound(DamageSource source) {
+    protected @NonNull SoundEvent getHurtSound(@NonNull DamageSource source) {
         return SoundEvents.GOAT_HURT;
     }
 
     @Override
-    protected SoundEvent getDeathSound() {
+    protected @NonNull SoundEvent getDeathSound() {
         return SoundEvents.GOAT_DEATH;
     }
 
@@ -173,7 +178,7 @@ public class Muskox extends Animal {
         }
 
         @Override
-        protected boolean isValidTarget(LevelReader level, BlockPos pos) {
+        protected boolean isValidTarget(@NonNull LevelReader level, @NonNull BlockPos pos) {
             return level.getBlockState(pos).is(Blocks.GLOW_LICHEN);
         }
 
