@@ -2,6 +2,7 @@ package com.allen6297.ecologica.gametest;
 
 import org.jspecify.annotations.NonNull;
 
+import com.allen6297.ecologica.block.SproutedGlowLichenBlock;
 import com.allen6297.ecologica.entity.Muskox;
 import com.allen6297.ecologica.entity.MuskoxHerd;
 import com.allen6297.ecologica.entity.PredatorSatiation;
@@ -37,7 +38,7 @@ public class MuskoxTests {
     public static void doesNotEatSproutedLichen(@NonNull GameTestHelper helper) {
         Muskox muskox = helper.spawnWithNoFreeWill(EcologicaEntities.MUSKOX.get(), new BlockPos(3, 2, 3));
         helper.setBlock(new BlockPos(3, 2, 2), Blocks.DEEPSLATE);
-        helper.setBlock(new BlockPos(3, 3, 2), EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
+        helper.setBlock(new BlockPos(3, 3, 2), SproutedGlowLichenBlock.withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get()));
         if (MuskoxHerd.tryGraze(muskox)) {
             helper.fail("sprouted lichen is the pioneer that makes soil, and the herd leaves it");
         }

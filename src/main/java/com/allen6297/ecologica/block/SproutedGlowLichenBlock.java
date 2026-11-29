@@ -15,45 +15,93 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.MultifaceBlock;
+import net.minecraft.world.level.block.MultifaceSpreadeableBlock;
+import net.minecraft.world.level.block.MultifaceSpreader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.event.entity.player.BonemealEvent;
 
 /**
- * Glow lichen that has been fed. In sunlight it either breaks the rock under it one step
- * toward soil, or it spreads ordinary glow lichen. Shears pause it. Mud is not food.
+ * Glow lichen that has been fed. It keeps the faces of the vanilla lichen it replaces.
+ * In sunlight it weathers the rock it holds onto, and it spreads its own faces onto adjacent
+ * supports the way vanilla glow lichen does. Shears pause it. Mud is a seat, not food.
+ *
+ * <p>Spread is not limited to {@code ecologica:has_sprouted_lichen}. Placing this block outside
+ * those biomes is the player's choice, and it still works. Ordinary glow lichen only becomes
+ * this block inside that tag, and only in sunlight, so a muskox herd can still graze the mat
+ * before it sprouts.
  */
-public class SproutedGlowLichenBlock extends CarpetBlock {
-    public static final int SPREAD_RANGE = 8;
-    /** One in this many random ticks weathers the block underneath. */
+public class SproutedGlowLichenBlock extends MultifaceSpreadeableBlock {
+    /**
+     * One in this many random ticks weathers one attached block.
+     * A block is ticked about every 68 seconds, so this is a few times per Minecraft day.
+     */
     public static final int WEATHER_ODDS = 4;
-    /** One in this many random ticks tries to spread ordinary lichen. */
-    public static final int SPREAD_ODDS = 4;
+    /**
+     * One in this many random ticks tries to add one adjacent sprouted face.
+     * About three attempts per Minecraft day, which shows up within a few days on open rock.
+     */
+    public static final int SPREAD_ODDS = 6;
+    /**
+     * One in this many random ticks, ordinary glow lichen in an invited biome becomes sprouted.
+     * About once per Minecraft day per block. Slow enough that grazing still matters.
+     */
+    public static final int CONVERT_ODDS = 20;
 
     private final boolean active;
+    private final MultifaceSpreader spreader;
 
     public SproutedGlowLichenBlock(BlockBehaviour.@NonNull Properties properties, boolean active) {
         super(properties);
         this.active = active;
+        this.spreader = new MultifaceSpreader(new SupportConfig(this));
+    }
+
+    public static @NonNull BlockState withDownFace(@NonNull Block block) {
+        return block.defaultBlockState().setValue(getFaceProperty(Direction.DOWN), true);
+    }
+
+    /** Copies every face from a glow-lichen-like state onto {@code block}. Faces the target lacks are skipped. */
+    public static @NonNull BlockState copyFaces(@NonNull BlockState from, @NonNull Block block) {
+        BlockState to = block.defaultBlockState();
+        for (Direction direction : Direction.values()) {
+            if (hasFace(from, direction) && to.hasProperty(getFaceProperty(direction))) {
+                to = to.setValue(getFaceProperty(direction), true);
+            }
+        }
+        return to;
+    }
+
+    public static boolean roll(@NonNull RandomSource random, int odds) {
+        return odds > 0 && random.nextInt(odds) == 0;
     }
 
     public static void onBonemeal(@NonNull BonemealEvent event) {
-        if (!event.getState().is(Blocks.GLOW_LICHEN) || !canSitOn(event.getLevel(), event.getPos())) {
+        if (!event.getState().is(Blocks.GLOW_LICHEN)) {
+            return;
+        }
+        BlockState sprouted = copyFaces(event.getState(), EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
+        if (!hasAnyFace(sprouted)) {
+            if (!canSitOn(event.getLevel(), event.getPos())) {
+                return;
+            }
+            sprouted = withDownFace(EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
+        } else if (!sprouted.canSurvive(event.getLevel(), event.getPos())) {
             return;
         }
         event.setCanceled(true);
         event.setSuccessful(true);
         if (event.getLevel() instanceof ServerLevel server) {
-            server.setBlock(event.getPos(), EcologicaBlocks.SPROUTED_GLOW_LICHEN.get().defaultBlockState(), 3);
+            server.setBlock(event.getPos(), sprouted, 3);
         }
     }
 
@@ -85,10 +133,7 @@ public class SproutedGlowLichenBlock extends CarpetBlock {
         return null;
     }
 
-    public static boolean seesSun(@NonNull LevelReader level, @NonNull BlockPos pos) {
-        if (!(level.getBlockState(pos).getBlock() instanceof SproutedGlowLichenBlock lichen) || !lichen.active) {
-            return false;
-        }
+    public static boolean openToSky(@NonNull LevelReader level, @NonNull BlockPos pos) {
         // canSeeSky reads a heightmap that a freshly placed block has not updated yet.
         BlockPos.MutableBlockPos above = pos.mutable();
         for (int y = pos.getY() + 1; y < level.getMaxY(); y++) {
@@ -100,50 +145,107 @@ public class SproutedGlowLichenBlock extends CarpetBlock {
         return true;
     }
 
-    public static boolean tryWeather(@NonNull LevelAccessor level, @NonNull BlockPos pos) {
+    public static boolean seesSun(@NonNull LevelReader level, @NonNull BlockPos pos) {
         if (!(level.getBlockState(pos).getBlock() instanceof SproutedGlowLichenBlock lichen) || !lichen.active) {
             return false;
         }
-        BlockPos below = pos.below();
-        Block next = weathered(level.getBlockState(below));
-        if (next == null) {
-            return false;
-        }
-        level.setBlock(below, next.defaultBlockState(), 3);
-        return true;
+        return openToSky(level, pos);
     }
 
-    public static boolean spreadToward(@NonNull LevelAccessor level, @NonNull BlockPos origin, @NonNull BlockPos target) {
-        int dx = target.getX() - origin.getX();
-        int dy = target.getY() - origin.getY();
-        int dz = target.getZ() - origin.getZ();
-        if (dx * dx + dz * dz > SPREAD_RANGE * SPREAD_RANGE || Math.abs(dy) > 2) {
+    public static boolean tryWeather(@NonNull LevelAccessor level, @NonNull BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof SproutedGlowLichenBlock lichen) || !lichen.active) {
             return false;
         }
-        if (!level.getBlockState(target).isAir() || !canSitOn(level, target)) {
-            return false;
+        for (Direction direction : Direction.values()) {
+            if (!hasFace(state, direction)) {
+                continue;
+            }
+            BlockPos support = pos.relative(direction);
+            Block next = weathered(level.getBlockState(support));
+            if (next == null) {
+                continue;
+            }
+            level.setBlock(support, next.defaultBlockState(), 3);
+            return true;
         }
-        BlockState lichen = Blocks.GLOW_LICHEN.defaultBlockState()
-                .setValue(MultifaceBlock.getFaceProperty(Direction.DOWN), true);
-        if (!lichen.canSurvive(level, target)) {
-            return false;
-        }
-        level.setBlock(target, lichen, 3);
-        return true;
+        return false;
     }
 
-    public static boolean trySpread(@NonNull ServerLevel level, @NonNull BlockPos origin, @NonNull RandomSource random) {
-        BlockPos target = origin.offset(random.nextInt(SPREAD_RANGE * 2 + 1) - SPREAD_RANGE, random.nextInt(5) - 2, random.nextInt(SPREAD_RANGE * 2 + 1) - SPREAD_RANGE);
-        return spreadToward(level, origin, target);
+    /**
+     * Grows one sprouted face from {@code fromFace} toward {@code spreadDirection}.
+     * Same rules as vanilla glow lichen: another face here, the same face one block over, or a wrap onto the far side.
+     */
+    public static boolean spreadFromFace(
+            @NonNull LevelAccessor level, @NonNull BlockPos origin, @NonNull Direction fromFace, @NonNull Direction spreadDirection) {
+        BlockState state = level.getBlockState(origin);
+        if (!(state.getBlock() instanceof SproutedGlowLichenBlock lichen) || !lichen.active) {
+            return false;
+        }
+        return lichen.spreader.spreadFromFaceTowardDirection(state, level, origin, fromFace, spreadDirection, false).isPresent();
+    }
+
+    public static boolean trySpread(@NonNull LevelAccessor level, @NonNull BlockPos origin, @NonNull RandomSource random) {
+        BlockState state = level.getBlockState(origin);
+        if (!(state.getBlock() instanceof SproutedGlowLichenBlock lichen) || !lichen.active) {
+            return false;
+        }
+        return lichen.spreader.spreadFromRandomFaceTowardRandomDirection(state, level, origin, random).isPresent();
     }
 
     public static void shear(@NonNull LevelAccessor level, @NonNull BlockPos pos) {
-        level.setBlock(pos, EcologicaBlocks.SHEARED_GLOW_LICHEN.get().defaultBlockState(), 3);
+        BlockState sheared = copyFaces(level.getBlockState(pos), EcologicaBlocks.SHEARED_GLOW_LICHEN.get());
+        if (!hasAnyFace(sheared)) {
+            sheared = withDownFace(EcologicaBlocks.SHEARED_GLOW_LICHEN.get());
+        }
+        level.setBlock(pos, sheared, 3);
+    }
+
+    /**
+     * Ordinary glow lichen, in an invited biome and in sunlight, becomes sprouted and keeps its faces.
+     * The random-tick odds live in {@link #onVanillaRandomTick}; this helper always tries.
+     */
+    public static boolean tryConvert(@NonNull LevelReader level, @NonNull BlockPos pos, @NonNull BlockState state) {
+        if (!state.is(Blocks.GLOW_LICHEN) || !level.getBiome(pos).is(EcologicaTags.Biomes.HAS_SPROUTED_LICHEN) || !openToSky(level, pos)) {
+            return false;
+        }
+        BlockState sprouted = copyFaces(state, EcologicaBlocks.SPROUTED_GLOW_LICHEN.get());
+        if (!hasAnyFace(sprouted) || !sprouted.canSurvive(level, pos)) {
+            return false;
+        }
+        if (level instanceof LevelAccessor writable) {
+            writable.setBlock(pos, sprouted, 3);
+        }
+        return true;
+    }
+
+    public static void onVanillaRandomTick(
+            @NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, @NonNull RandomSource random) {
+        if (!roll(random, CONVERT_ODDS)) {
+            return;
+        }
+        tryConvert(level, pos, state);
+    }
+
+    @Override
+    public @NonNull MultifaceSpreader getSpreader() {
+        return this.spreader;
     }
 
     @Override
     protected boolean canSurvive(@NonNull BlockState state, @NonNull LevelReader level, @NonNull BlockPos pos) {
-        return canSitOn(level, pos);
+        boolean any = false;
+        for (Direction direction : Direction.values()) {
+            if (!hasFace(state, direction)) {
+                continue;
+            }
+            BlockPos support = pos.relative(direction);
+            if (!level.getBlockState(support).is(EcologicaTags.Blocks.LICHEN_SUPPORTS) || !canAttachTo(level, pos, direction)) {
+                return false;
+            }
+            any = true;
+        }
+        return any;
     }
 
     @Override
@@ -156,13 +258,25 @@ public class SproutedGlowLichenBlock extends CarpetBlock {
             @NonNull BlockPos neighborPos,
             @NonNull BlockState neighbor,
             @NonNull RandomSource random) {
-        if (!state.canSurvive(level, pos)) {
-            if (level instanceof Level concrete && !concrete.isClientSide()) {
+        BlockState updated = super.updateShape(state, level, ticks, pos, direction, neighborPos, neighbor, random);
+        if (!updated.isAir()) {
+            for (Direction face : Direction.values()) {
+                if (!hasFace(updated, face)) {
+                    continue;
+                }
+                BlockPos support = pos.relative(face);
+                if (!level.getBlockState(support).is(EcologicaTags.Blocks.LICHEN_SUPPORTS)) {
+                    updated = updated.setValue(getFaceProperty(face), false);
+                }
+            }
+        }
+        if (updated.isAir() || !hasAnyFace(updated)) {
+            if (hasAnyFace(state) && level instanceof Level concrete && !concrete.isClientSide()) {
                 Block.popResource(concrete, pos, new ItemStack(this));
             }
             return Blocks.AIR.defaultBlockState();
         }
-        return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighbor, random);
+        return updated;
     }
 
     @Override
@@ -170,10 +284,10 @@ public class SproutedGlowLichenBlock extends CarpetBlock {
         if (!seesSun(level, pos)) {
             return;
         }
-        if (random.nextInt(WEATHER_ODDS) == 0) {
+        if (roll(random, WEATHER_ODDS)) {
             tryWeather(level, pos);
         }
-        if (random.nextInt(SPREAD_ODDS) == 0) {
+        if (roll(random, SPREAD_ODDS)) {
             trySpread(level, pos, random);
         }
     }
@@ -195,5 +309,30 @@ public class SproutedGlowLichenBlock extends CarpetBlock {
             stack.hurtAndBreak(1, player, hand);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /**
+     * Vanilla's spreader will cling to any full face. This one only accepts lichen supports,
+     * and a sheared lichen refuses every destination.
+     */
+    private static final class SupportConfig extends MultifaceSpreader.DefaultSpreaderConfig {
+        private final SproutedGlowLichenBlock lichen;
+
+        private SupportConfig(SproutedGlowLichenBlock lichen) {
+            super(lichen);
+            this.lichen = lichen;
+        }
+
+        @Override
+        public boolean canSpreadInto(BlockGetter level, BlockPos sourcePos, MultifaceSpreader.@NonNull SpreadPos spreadPos) {
+            if (!this.lichen.active) {
+                return false;
+            }
+            BlockPos support = spreadPos.pos().relative(spreadPos.face());
+            if (!level.getBlockState(support).is(EcologicaTags.Blocks.LICHEN_SUPPORTS)) {
+                return false;
+            }
+            return super.canSpreadInto(level, sourcePos, spreadPos);
+        }
     }
 }

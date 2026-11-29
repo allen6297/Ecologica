@@ -10,6 +10,7 @@ import com.allen6297.ecologica.block.TundraMossBlock;
 
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.GlowLichenBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -86,10 +87,13 @@ public final class EcologicaBlocks {
             properties -> new SproutedGlowLichenBlock(properties, true),
             properties -> properties
                     .mapColor(MapColor.GLOW_LICHEN)
+                    .replaceable()
+                    .noCollision()
                     .strength(0.2F)
-                    .sound(SoundType.VINE)
-                    .lightLevel(state -> 7)
-                    .noOcclusion()
+                    .sound(SoundType.GLOW_LICHEN)
+                    .lightLevel(GlowLichenBlock.emission(7))
+                    .ignitedByLava()
+                    .pushReaction(PushReaction.POPPED)
                     .randomTicks());
 
     /** The same lichen after shears. It stays, and it stops eating the rock. */
@@ -98,10 +102,13 @@ public final class EcologicaBlocks {
             properties -> new SproutedGlowLichenBlock(properties, false),
             properties -> properties
                     .mapColor(MapColor.GLOW_LICHEN)
+                    .replaceable()
+                    .noCollision()
                     .strength(0.2F)
-                    .sound(SoundType.VINE)
-                    .lightLevel(state -> 7)
-                    .noOcclusion());
+                    .sound(SoundType.GLOW_LICHEN)
+                    .lightLevel(GlowLichenBlock.emission(7))
+                    .ignitedByLava()
+                    .pushReaction(PushReaction.POPPED));
 
     /** Follows gravel, sand, and dirt. Intact stone is the lichen's job, not the moss's. */
     public static final DeferredBlock<TundraMossBlock> TUNDRA_MOSS = BLOCKS.registerBlock(

@@ -1,6 +1,41 @@
 {
-  "parent": "minecraft:block/carpet",
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#lichen",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#lichen",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "from": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "to": [
+        16.0,
+        16.0,
+        0.1
+      ]
+    }
+  ],
   "textures": {
-    "wool": "ecologica:block/sheared_glow_lichen"
+    "lichen": "ecologica:block/sheared_glow_lichen",
+    "particle": "ecologica:block/sheared_glow_lichen"
   }
 }
